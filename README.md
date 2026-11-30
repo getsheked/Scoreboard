@@ -7,4 +7,5 @@ The idea is to build a tool that scrapes/collects sports data and presents in on
   coming soon
 ## Set up
   coming soon
-##
+## Dependencies
+## Credits/Shoutouts
