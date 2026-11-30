@@ -9,6 +9,6 @@ The idea is to build a tool that scrapes/collects sports data and presents in on
   coming soon
 ## Dependencies
 ## Credits/Shoutouts
--r/CollegeHockey Discord and RedSoxFan2194
--Zmalski for the NHL API documentation 
--CollegeHockeyNews.com
+- r/CollegeHockey Discord and RedSoxFan2194
+- Zmalski for the NHL API documentation 
+- CollegeHockeyNews.com
