@@ -9,11 +9,13 @@ The idea is to build a tool that scrapes/collects sports data and presents in on
   ### On Boot Steps
   If you want it to run on boot, you will need to make a systemd file. Mine is in the files
 ## Dependencies
-Pandas
-BeautifulSoup
-Requests
+- Pandas
+- BeautifulSoup
+- Requests
+- ConfigParser
 
 ## Credits/Shoutouts
 - r/CollegeHockey Discord and RedSoxFan2194
 - Zmalski for the NHL API documentation 
 - CollegeHockeyNews.com
+- Hzeller
