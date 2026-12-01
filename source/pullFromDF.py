@@ -26,12 +26,33 @@ def displaySettings():
 #if there is a game, return the teams, the score, and the period
 def gameFormat(x):
     #x is df
+    gameday=False
     settings=pullDataSettings()
     today=datetime.today().strftime("%Y-%m-%d")
     teams= [settings[0],settings[1]]
     mask= x['home_team'].isin(teams) | x['away_team'].isin(teams)
     filtered1=x[mask]
-    if not filtered1.empty:
-     return filtered1
-    return None
+    #filtered 1 is now a list of games with your teams
+    mask2=x['game_date']==today
+    if mask2.any():
+        gameday=True
+        filtered2=x[mask2]
+        return getTodaysGames(filtered2)
+    else: return filtered1
+
+
+def getTodaysGames(x):
+    today = datetime.now().strftime("%Y-%m-%d")
+    mask2 = x["game_date"] == today
+
+    return x.loc[mask2, [
+        "league",
+        "away_team",
+        "away_score",
+        "home_team",
+        "home_score",
+        "period",
+        "time_remaining",
+        "game_state"
+    ]].to_dict("records")
 
