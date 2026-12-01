@@ -38,7 +38,6 @@ def gameFormatToday(x):
     if mask2.any():
         gameday = True
         return x.loc[mask2 & mask, [
-            "Today"
             "league",
             "away_team",
             "away_score",
@@ -60,7 +59,6 @@ def previousGame(x):
     mask2 = x['game_date'] < today
     if mask2.any():
         return x.loc[mask2 & mask, [
-            "Previous"
             "league",
             "away_team",
             "away_score",
