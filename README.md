@@ -14,6 +14,7 @@ The idea is to build a tool that scrapes/collects sports data and presents in on
 - Requests
 - ConfigParser
 - rpi-rgb-led-matrix
+- Dev Tools
 
 ## Credits/Shoutouts
 - r/CollegeHockey Discord and RedSoxFan2194
