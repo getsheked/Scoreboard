@@ -33,7 +33,7 @@ def gameFormat(x):
     mask= x['home_team'].isin(teams) | x['away_team'].isin(teams)
     filtered1=x[mask]
     #filtered 1 is now a list of games with your teams
-    mask2=x['game_date']==today
+    mask2=filtered1['game_date']==today
     if mask2.any():
         gameday=True
         filtered2=x[mask2]
