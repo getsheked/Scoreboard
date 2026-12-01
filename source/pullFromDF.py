@@ -28,7 +28,7 @@ def gameFormat(x):
     #x is df
     settings=pullDataSettings()
     today=datetime.today().strftime("%Y-%m-%d")
-    teams= [settings['NHL'],settings['NCAA']]
+    teams= [settings[0],settings[1]]
 
     filtered=x[(x['game_date']==today) & (x['home_team'].isin(teams) | x['away_team'].isin(teams))]
 
