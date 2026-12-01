@@ -19,9 +19,9 @@ while True:
         df=pd.concat([college_df,nhl_df],ignore_index=True)
         df = df.sort_values(by=["game_date", "league", "away_team"]).reset_index(drop=True)
         print("\nRefreshing in 10 seconds...")
-
+        print(pull.gameFormat(df))
     except requests.RequestException as error:
-        print(pull.gameSheetFill(df))
+        print("Error retrieving scores:", error)
 
     time.sleep(10)
 
