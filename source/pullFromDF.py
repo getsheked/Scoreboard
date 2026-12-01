@@ -37,22 +37,15 @@ def gameFormat(x):
     if mask2.any():
         gameday=True
         filtered2=x[mask2]
-        return getTodaysGames(filtered2)
+        return x.loc[mask2, [
+            "league",
+            "away_team",
+            "away_score",
+            "home_team",
+            "home_score",
+            "period",
+            "time_remaining",
+            "game_state"
+        ]].to_dict("records")
     else: return filtered1
-
-
-def getTodaysGames(x):
-    today = datetime.now().strftime("%Y-%m-%d")
-    mask2 = x["game_date"] == today
-
-    return x.loc[mask2, [
-        "league",
-        "away_team",
-        "away_score",
-        "home_team",
-        "home_score",
-        "period",
-        "time_remaining",
-        "game_state"
-    ]].to_dict("records")
 
