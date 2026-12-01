@@ -38,7 +38,6 @@ def fillNCAAscores():
         time_remaining=''
 
         match= re.search(r"Per\.\s*(\d+)\s*(\d+:\d+)", status)
-
         start_match = re.search(r"\b\d{1,2}:\d{2}\s*(?:ET|CT|MT|PT|AT|HT)\b"," ".join(values[5:]))
         if match:
             period=match.group(1)
