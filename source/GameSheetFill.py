@@ -38,12 +38,16 @@ def fillNCAAscores():
         time_remaining=''
 
         match= re.search(r"Per\.\s*(\d+)\s*(\d+:\d+)", status)
+
+        start_match = re.search(r"\b\d{1,2}:\d{2}\s*(?:ET|CT|MT|PT|AT|HT)\b"," ".join(values[5:]))
         if match:
             period=match.group(1)
             time_remaining=match.group(2)
             game_state="Live"
         elif status.startswith("Final"):
             game_state= status
+        elif start_match:
+            game_state=start_match.group()
         elif "Intermission" in status:
             game_state= "Intermission"
         else: game_state= status
