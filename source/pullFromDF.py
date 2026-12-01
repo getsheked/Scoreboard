@@ -30,9 +30,9 @@ def gameFormat(x):
     today=datetime.today().strftime("%Y-%m-%d")
     teams= [settings[0],settings[1]]
 
-    filtered=x[(x['game_date']==today) & (x['home_team'].isin(teams) | x['away_team'].isin(teams))]
+    filtered1=x ['home_team'].isin(teams) | x['away_team'].isin(teams)
 
-    if not filtered.empty:
-     return filtered
+    if not filtered1.empty:
+     return filtered1
     return None
 
