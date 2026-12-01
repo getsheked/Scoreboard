@@ -1,28 +1,42 @@
-# this runs everything
+import threading
 
-import os
-import time
+from scores import dataLoop, getScores
+from display import initMatrix
 
-import pandas as pd
-import requests
-from bs4 import BeautifulSoup
 
-import GameSheetFill as fill
-import pullFromDF as pull
+def main():
 
-while True:
+    matrix = initMatrix()
+    stop_event = threading.Event()
+
+    data_thread = threading.Thread(
+        target=dataLoop,
+        args=(stop_event, 10),
+        daemon=True
+    )
+
+    data_thread.start()
+
     try:
-        os.system("cls" if os.name == "nt" else "clear")
-        college_df = fill.fillNCAAscores()
-        nhl_df = fill.fillnhl()
+        while not stop_event.is_set():
 
-        df = pd.concat([college_df, nhl_df], ignore_index=True)
-        df = df.sort_values(by=["game_date", "league", "away_team"]).reset_index(drop=True)
-        print("\nRefreshing in 10 seconds...")
-        print(pull.gameFormatToday(df))
-        print(pull.getNextGames(df))
-        print(pull.previousGame(df))
-    except requests.RequestException as error:
-        print("Error retrieving scores:", error)
+            scores = getScores()
 
-    time.sleep(10)
+            today = scores["today"]
+            upcoming = scores["upcoming"]
+            previous = scores["previous"]
+
+            # Your display functions go here
+
+            stop_event.wait(0.1)
+
+    except KeyboardInterrupt:
+        print("Shutting down")
+
+    finally:
+        stop_event.set()
+        matrix.Clear()
+
+
+if __name__ == "__main__":
+    main()

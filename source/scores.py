@@ -1,10 +1,18 @@
-# this fills/creates the data frame
 import re
+import threading
 from datetime import datetime
 
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
+
+scoreboard = {
+    "today": [],
+    "upcoming": [],
+    "previous": [],
+    "last_update": None
+}
+data_lock = threading.Lock()
 
 
 def fillNCAAscores():
@@ -128,3 +136,48 @@ def fillnhl():
             })
 
     return pd.DataFrame(games).drop_duplicates()
+
+
+def fillallscores():
+    ncaa = fillNCAAscores()
+    nhl = fillnhl()
+
+    return pd.concat(
+        [ncaa, nhl],
+        ignore_index=True
+    ).drop_duplicates()
+
+
+def updateScores():
+    global scoreboard
+
+    x = fillallscores()
+
+    new_data = {
+        "today": gameFormatToday(x),
+        "upcoming": getNextGames(x),
+        "previous": previousGame(x),
+        "last_updated": datetime.now()
+    }
+
+    with data_lock:
+        scoreboard = new_data
+
+
+def getScores():
+    with data_lock:
+        return scoreboard.copy()
+
+
+def dataLoop(stop_event, refresh_interval=10):
+    while not stop_event.is_set():
+
+        try:
+            updateScores()
+
+            print("Scores updated successfully")
+
+        except Exception as e:
+            print(f"Error updating scores: {e}")
+
+        stop_event.wait(refresh_interval)
