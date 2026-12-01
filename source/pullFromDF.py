@@ -24,7 +24,7 @@ def displaySettings():
     return width,height,chip
 
 #if there is a game, return the teams, the score, and the period
-def gameFormat(x):
+def gameFormatToday(x):
     #x is df
     gameday=False
     settings=pullDataSettings()
@@ -46,5 +46,45 @@ def gameFormat(x):
             "time_remaining",
             "game_state"
         ]].to_dict("records")
-    else: return filtered1
+    else: return "No Game Today"
+
+def previousGame(x):
+    settings=pullDataSettings()
+    today=datetime.today().strftime("%Y-%m-%d")
+    teams= [settings[0],settings[1]]
+    mask=  mask= x['home_team'].isin(teams) | x['away_team'].isin(teams)
+    mask2= x['game_date']<today
+    if mask2.any():
+        return x.loc[mask2 & mask,[
+            "league",
+            "away_team",
+            "away_score",
+            "home_team",
+            "home_score",
+            "period",
+            "time_remaining",
+            "game_state"
+        ]].to_dict("records")
+    else: return "none"
+
+def nextGame(x):
+    settings = pullDataSettings()
+    today = datetime.today().strftime("%Y-%m-%d")
+    teams = [settings[0], settings[1]]
+    mask = mask = x['home_team'].isin(teams) | x['away_team'].isin(teams)
+    mask2 = x['game_date'] < today
+    if mask2.any():
+        return x.loc[mask2 & mask, [
+            "league",
+            "away_team",
+            "away_score",
+            "home_team",
+            "home_score",
+            "period",
+            "time_remaining",
+            "game_state"
+        ]].to_dict("records")
+    else:
+        return "none"
+
 
