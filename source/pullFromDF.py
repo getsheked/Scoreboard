@@ -8,6 +8,7 @@ def pullDataSettings():
     NHL=config.get('Teams','NHL',fallback="none")
     NCAA=config.get('Teams','NCAA',fallback="none")
     clock=config.get('Clock','format',fallback="12")
+    return NHL,NCAA,clock
 
 def displaySettings():
     config.read('config.ini')
