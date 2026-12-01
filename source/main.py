@@ -8,7 +8,7 @@ from datetime import datetime
 import time
 import os
 import GameSheetFill as fill
-
+import pullFromDF as pull
 
 while True:
     try:
@@ -21,7 +21,7 @@ while True:
         print("\nRefreshing in 10 seconds...")
 
     except requests.RequestException as error:
-        print("Error retrieving scores:", error)
+        print(pull.gameSheetFill(df))
 
     time.sleep(10)
 
