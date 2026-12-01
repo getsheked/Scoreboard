@@ -7,7 +7,7 @@ from datetime import datetime
 import time
 import os
 
-def fillscores():
+def fillNCAAscores():
 
     urlcollege="https://www.collegehockeynews.com/schedules/list"
     games = []
