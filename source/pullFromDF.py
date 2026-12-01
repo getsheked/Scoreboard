@@ -8,4 +8,4 @@ def pullData():
     NHL=config.get('NHL',"NONE")
     return NHL
 
-
+print(pullData())
