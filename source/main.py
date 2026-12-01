@@ -13,7 +13,7 @@ import GameSheetFill as fill
 while True:
     try:
         os.system("cls" if os.name == "nt" else "clear")
-        college_df = fill.fillscores()
+        college_df = fill.fillNCAAscores()
         nhl_df=fill.fillnhl()
 
         df=pd.concat([college_df,nhl_df],ignore_index=True)
