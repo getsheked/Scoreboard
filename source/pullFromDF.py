@@ -75,7 +75,8 @@ def previousGame(x):
 def getNextGames(x):
     today = datetime.now().strftime("%Y-%m-%d")
     games = []
-    favorite_teams = config['Teams']
+    settings = pullDataSettings()
+    teams = [settings[0], settings[1]]
     for team in favorite_teams:
         # Filter for the individual favorite team
         mask1 = (
