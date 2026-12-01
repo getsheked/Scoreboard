@@ -72,7 +72,7 @@ def nextGame(x):
     today = datetime.today().strftime("%Y-%m-%d")
     teams = [settings[0], settings[1]]
     mask = mask = x['home_team'].isin(teams) | x['away_team'].isin(teams)
-    mask2 = x['game_date'] < today
+    mask2 = x['game_date'] > today
     if mask2.any():
         return x.loc[mask2 & mask, [
             "league",
