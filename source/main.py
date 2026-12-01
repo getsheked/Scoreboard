@@ -20,7 +20,7 @@ while True:
         df = df.sort_values(by=["game_date", "league", "away_team"]).reset_index(drop=True)
         print("\nRefreshing in 10 seconds...")
         print(pull.gameFormatToday(df))
-        print(pull.nextGame(df))
+        print(pull.getNextGames(df))
         print(pull.previousGame(df))
     except requests.RequestException as error:
         print("Error retrieving scores:", error)
