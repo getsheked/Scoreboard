@@ -6,18 +6,20 @@ The idea is to build a tool that scrapes/collects sports data and presents in on
 ## Leagues Supported
   coming soon
 ## Set up
+
   ### On Boot Steps
   If you want it to run on boot, you will need to make a systemd file. Mine is in the files
-## Dependencies
+### Dependencies
 - Pandas
 - BeautifulSoup
 - Requests
 - ConfigParser
-- rpi-rgb-led-matrix
 - Dev Tools
-
+- rpi-rgb-led-matrix
+  This one is kind of a pain, you should follow the Adafruit guide found here: https://learn.adafruit.com/adafruit-rgb-matrix-plus-real-time-clock-hat-for-raspberry-pi/install-manually It might work to install the via the instructions on Hzeller's github, but it did not work for my pi02
 ## Credits/Shoutouts
 - r/CollegeHockey Discord and RedSoxFan2194
 - Zmalski for the NHL API documentation 
 - CollegeHockeyNews.com
 - Hzeller
+- Adafruit
