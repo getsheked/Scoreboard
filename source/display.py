@@ -15,20 +15,23 @@ RED = graphics.Color(255, 0, 0)
 
 def initMatrix():
     width, height, chip = displaySettings()
+
     options = RGBMatrixOptions()
-    options.drop_privileges = False
+
     options.rows = height
     options.cols = width
     options.chain_length = 1
     options.parallel = 1
     options.hardware_mapping = chip
 
-    options.brightness = config.getint(
-        "Display Settings", "Brightness", fallback=50
-    )
+    options.brightness = 50
+    options.gpio_slowdown = 3
+    options.pwm_bits = 7
+    options.pwm_lsb_nanoseconds = 130
+    options.show_refresh_rate = True
+    options.drop_privileges = False
 
     return RGBMatrix(options=options)
-
 
 def loadFonts():
     small = graphics.Font()
