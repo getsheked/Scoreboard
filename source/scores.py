@@ -5,6 +5,8 @@ from datetime import datetime
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
+from settings import gameFormatToday, getNextGames, previousGame
+
 
 scoreboard = {
     "today": [],
