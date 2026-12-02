@@ -15,9 +15,8 @@ RED = graphics.Color(255, 0, 0)
 
 def initMatrix():
     width, height, chip = displaySettings()
-    options.drop_privileges = False
     options = RGBMatrixOptions()
-
+    options.drop_privileges = False
     options.rows = height
     options.cols = width
     options.chain_length = 1
