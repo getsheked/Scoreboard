@@ -1,9 +1,9 @@
-from rgbmatrix import RGBMatrix, RGBMatrixOptions, graphics
 from datetime import datetime
 from pathlib import Path
 
-from settings import displaySettings, pullDataSettings, config
+from rgbmatrix import RGBMatrix, RGBMatrixOptions, graphics
 
+from settings import displaySettings, pullDataSettings, config
 
 FONT_DIR = Path(__file__).parent / "fonts"
 

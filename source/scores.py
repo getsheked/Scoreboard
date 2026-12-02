@@ -1,13 +1,13 @@
 import re
 import threading
+import traceback
 from datetime import datetime
 
-import traceback
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
-from settings import gameFormatToday, getNextGames, previousGame
 
+from settings import gameFormatToday, getNextGames, previousGame
 
 scoreboard = {
     "today": [],
@@ -183,7 +183,7 @@ def dataLoop(stop_event, refresh_interval=10):
         except Exception as e:
             print(f"Error updating scores: {e}")
 
-        stop_event.wait(refresh_interval)	
-	except Exception as e:
-    	    print(f"Error updating scores: {e}")
+            stop_event.wait(refresh_interval)
+        except Exception as e:
+            print(f"Error updating scores: {e}")
             traceback.print_exc()

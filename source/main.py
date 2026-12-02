@@ -1,11 +1,10 @@
 import threading
 
-from scores import dataLoop, getScores
 from display import initMatrix
+from scores import dataLoop, getScores
 
 
 def main():
-
     matrix = initMatrix()
     stop_event = threading.Event()
 
@@ -19,7 +18,6 @@ def main():
 
     try:
         while not stop_event.is_set():
-
             scores = getScores()
 
             today = scores["today"]

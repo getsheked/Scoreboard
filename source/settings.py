@@ -1,6 +1,4 @@
 import configparser
-
-import configparser
 from datetime import datetime
 from pathlib import Path
 
@@ -60,8 +58,8 @@ def gameFormatToday(x):
     teams = getFavoriteTeams()
 
     mask1 = (
-        x["away_team"].isin(teams) |
-        x["home_team"].isin(teams)
+            x["away_team"].isin(teams) |
+            x["home_team"].isin(teams)
     )
 
     mask2 = x["game_date"] == today
@@ -74,10 +72,9 @@ def previousGame(x):
     games = []
 
     for team in getFavoriteTeams():
-
         mask1 = (
-            (x["away_team"] == team) |
-            (x["home_team"] == team)
+                (x["away_team"] == team) |
+                (x["home_team"] == team)
         )
 
         mask2 = x["game_date"] < today
@@ -88,7 +85,7 @@ def previousGame(x):
 
         previous = x.loc[
             mask1 & mask2 & mask3
-        ].sort_values(
+            ].sort_values(
             "game_date", ascending=False
         ).head(1)
 
@@ -102,17 +99,16 @@ def getNextGames(x):
     games = []
 
     for team in getFavoriteTeams():
-
         mask1 = (
-            (x["away_team"] == team) |
-            (x["home_team"] == team)
+                (x["away_team"] == team) |
+                (x["home_team"] == team)
         )
 
         mask2 = x["game_date"] > today
 
         upcoming = x.loc[
             mask1 & mask2
-        ].sort_values(
+            ].sort_values(
             "game_date", ascending=True
         ).head(1)
 
