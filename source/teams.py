@@ -1,3 +1,5 @@
+import re
+
 TEAM_ABBREVIATIONS = {
     # Hockey East
     "Maine": "ME",
@@ -34,10 +36,18 @@ TEAM_ABBREVIATIONS = {
     "Arizona State": "ASU",
 }
 
+def normalizeTeam(team):
+    return re.sub(r"[^a-z0-9]", "", str(team).lower())
+
 
 def abbreviateTeam(team):
     team = str(team).strip()
+    normalized = normalizeTeam(team)
 
-    return TEAM_ABBREVIATIONS.get(
-        team, team[:6].upper()
-    )
+    for name, abbreviation in TEAM_ABBREVIATIONS.items():
+        if normalizeTeam(name) == normalized:
+            return abbreviation
+
+    print(f"Unrecognized team: {team!r}")
+
+    return team[:6].upper()
