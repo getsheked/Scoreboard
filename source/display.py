@@ -14,7 +14,7 @@ WHITE = graphics.Color(255, 255, 255)
 GREEN = graphics.Color(0, 255, 0)
 YELLOW = graphics.Color(255, 180, 0)
 RED = graphics.Color(255, 0, 0)
-GREY = graphics.Color(128, 128, 128)
+GRAY = graphics.Color(128, 128, 128)
 BLACK = graphics.Color(0, 0, 0)
 
 
