@@ -77,6 +77,104 @@ def fillNCAAscores():
     return pd.DataFrame(games).drop_duplicates()
 
 
+def fillcollegestandings():
+    url = "https://www.collegehockeynews.com/reports/standings.php"
+    standings = []
+
+    response = requests.get(url, timeout=5)
+    response.raise_for_status()
+
+    soup = BeautifulSoup(response.content, "html.parser")
+
+    conferences = [
+        "Atlantic Hockey",
+        "Big Ten",
+        "CCHA",
+        "ECAC",
+        "Hockey East",
+        "NCHC",
+        "Independents"
+    ]
+
+    conference = ""
+    rank = 0
+
+    for element in soup.find_all(["a", "tr"]):
+
+        if element.name == "a":
+            text = element.get_text(strip=True)
+
+            if text in conferences:
+                conference = text
+                rank = 0
+
+            continue
+
+        cells = element.find_all("td", recursive=False)
+        values = [c.get_text(strip=True) for c in cells]
+
+        if not conference:
+            continue
+
+        # Independents have one fewer conference column
+        independent = conference == "Independents"
+        expected = 21 if independent else 22
+
+        if len(values) != expected:
+            continue
+
+        # Skip header rows
+        if not values[2].isdigit():
+            continue
+
+        # Handle tied rankings
+        if values[0].isdigit():
+            rank = int(values[0])
+
+        offset = -1 if independent else 0
+
+        standings.append({
+            "league": "NCAA",
+            "conference": conference,
+            "conference_rank": rank,
+            "team": values[1],
+
+            "conference_games": values[2],
+            "points": values[3],
+            "point_percentage": values[4],
+
+            "conference_rw": values[5],
+            "conference_rl": values[6],
+            "conference_ow": "" if independent else values[7],
+            "conference_ol": "" if independent else values[8],
+
+            "games_played": values[10 + offset],
+            "wins": values[11 + offset],
+            "losses": values[12 + offset],
+            "ties": values[13 + offset],
+
+            "regulation_wins": values[15 + offset],
+            "regulation_losses": values[16 + offset],
+            "ot_wins": values[17 + offset],
+            "ot_losses": values[18 + offset],
+
+            "goals_for": values[19 + offset],
+            "goals_against": values[20 + offset],
+            "adjusted_win_percentage": values[21 + offset]
+        })
+
+    df = pd.DataFrame(standings).drop_duplicates()
+
+    # Convert numerical columns from strings to numbers
+    for column in df.columns:
+        if column not in ["league", "conference", "team"]:
+            df[column] = pd.to_numeric(
+                df[column], errors="coerce"
+            )
+
+    return df
+
+
 def fillnhl():
     urlnhl = "https://api-web.nhle.com/v1/scoreboard/now"
     games = []
@@ -139,6 +237,41 @@ def fillnhl():
             })
 
     return pd.DataFrame(games).drop_duplicates()
+
+
+def fillnhlstandings():
+    url = "https://api-web.nhle.com/v1/standings/now"
+    standings = []
+
+    response = requests.get(url, timeout=5)
+    response.raise_for_status()
+    data = response.json()
+
+    for team in data.get("standings", []):
+        standings.append({
+            "league": "NHL",
+            "team": team.get("teamAbbrev", {}).get("default", ""),
+            "conference": team.get("conferenceName", ""),
+            "division": team.get("divisionName", ""),
+            "games_played": team.get("gamesPlayed", 0),
+            "wins": team.get("wins", 0),
+            "losses": team.get("losses", 0),
+            "ot_losses": team.get("otLosses", 0),
+            "points": team.get("points", 0),
+            "point_percentage": team.get("pointPctg", 0),
+            "goals_for": team.get("goalFor", 0),
+            "goals_against": team.get("goalAgainst", 0),
+            "goal_differential": team.get("goalDifferential", 0),
+            "division_rank": team.get("divisionSequence", ""),
+            "conference_rank": team.get("conferenceSequence", ""),
+            "league_rank": team.get("leagueSequence", ""),
+            "streak": (
+                    team.get("streakCode", "") +
+                    str(team.get("streakCount", ""))
+            )
+        })
+
+    return pd.DataFrame(standings)
 
 
 def fillallscores():
