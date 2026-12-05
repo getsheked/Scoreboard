@@ -1,13 +1,11 @@
 from datetime import datetime
-from pathlib import Path
-from PIL import Image
-from pathlib import Path
 from functools import lru_cache
-from teams import abbreviateTeam
+from pathlib import Path
 
+from PIL import Image
 from rgbmatrix import RGBMatrix, RGBMatrixOptions, graphics
 
-from settings import displaySettings, pullDataSettings, config
+from settings import displaySettings, pullDataSettings
 from teams import abbreviateTeam
 
 FONT_DIR = Path(__file__).parent / "fonts"
@@ -37,6 +35,7 @@ def initMatrix():
     options.drop_privileges = False
 
     return RGBMatrix(options=options)
+
 
 def loadFonts():
     small = graphics.Font()
@@ -138,8 +137,9 @@ def drawUpcoming(canvas, fonts, game):
         canvas, small, 40, 7, RED,
         str(game["game_date"])[5:12]
     )
-def drawStandings(canvas, fonts, group):
 
+
+def drawStandings(canvas, fonts, group):
     small, large = fonts
 
     white = graphics.Color(255, 255, 255)
@@ -200,37 +200,39 @@ def drawStandings(canvas, fonts, group):
             y, white, points
         )
 
-    LOGO_DIR = Path(__file__).resolve().parent.parent / "logos"
-    @lru_cache(maxsize=256)
-    def loadLogo(league, team, size=16):
 
-        team = abbreviateTeam(team)
+LOGO_DIR = Path(__file__).resolve().parent.parent / "logos"
 
-        path = LOGO_DIR / league.upper() / f"{team}.png"
 
-        if not path.exists():
-            return None
+@lru_cache(maxsize=256)
+def loadLogo(league, team, size=16):
+    team = abbreviateTeam(team)
 
-        with Image.open(path) as source:
-            image = source.convert("RGBA")
+    path = LOGO_DIR / league.upper() / f"{team}.png"
 
-        image.thumbnail(
-            (size, size),
-            Image.Resampling.LANCZOS
-        )
+    if not path.exists():
+        return None
 
-        background = Image.new("RGB", (size, size), (0, 0, 0))
+    with Image.open(path) as source:
+        image = source.convert("RGBA")
 
-        x = (size - image.width) // 2
-        y = (size - image.height) // 2
+    image.thumbnail(
+        (size, size),
+        Image.Resampling.LANCZOS
+    )
 
-        background.paste(image, (x, y), image)
+    background = Image.new("RGB", (size, size), (0, 0, 0))
 
-        return background
+    x = (size - image.width) // 2
+    y = (size - image.height) // 2
 
-    def drawLogo(canvas, league, team, x, y, size=16):
+    background.paste(image, (x, y), image)
 
-        logo = loadLogo(league, team, size)
+    return background
 
-        if logo is not None:
-            canvas.SetImage(logo, x, y)
+
+def drawLogo(canvas, league, team, x, y, size=16):
+    logo = loadLogo(league, team, size)
+
+    if logo is not None:
+        canvas.SetImage(logo, x, y)
