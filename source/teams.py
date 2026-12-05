@@ -41,7 +41,7 @@ TEAM_ABBREVIATIONS = {
     'Holy Cross':"H Cross",
     'Robert Morris':"RMU",
     'Army':"Army",
-    "St Thomas":"EVIL",
+    "St Thomas":"St Thom",
     "Augustana": "AUG",
     "Bemidji State":"Bemidji",
     "Bowling Green":"Bowling",
@@ -71,4 +71,4 @@ def abbreviateTeam(team):
 
     print(f"Unrecognized team: {team!r}")
 
-    return team[:8].upper()
+    return team[:7].upper()
