@@ -41,20 +41,20 @@ TEAM_ABBREVIATIONS = {
     'Holy Cross':"H Cross",
     'Robert Morris':"RMU",
     'Army':"Army",
-    "St Thomas":"EVIL"
-    "Augustana", "AUG"
-"Bemidji State":"Bemidji",
-"Bowling Green":"Bowling",
-"Ferris State": "Ferris",
-"Lake Superior State": "LSSU",
-"Michigan Tech": "MI Tech",
-"Minnesota State": "Mankato",
-"Northern Michigan": "North. MI",
+    "St Thomas":"EVIL",
+    "Augustana": "AUG",
+    "Bemidji State":"Bemidji",
+    "Bowling Green":"Bowling",
+    "Ferris State": "Ferris",
+    "Lake Superior State": "LSSU",
+    "Michigan Tech": "MI Tech",
+    "Minnesota State": "Mankato",
+    "Northern Michigan": "North. MI",
 
-"Clarkson": "Clarkson",
-"Dartmouth":"Dart.",
-"Quinnipiac":"Quinn",
-"St. Lawrence":"SLU",
+    "Clarkson": "Clarkson",
+    "Dartmouth":"Dart.",
+    "Quinnipiac":"Quinn",
+    "St. Lawrence":"SLU",
 }
 
 def normalizeTeam(team):
