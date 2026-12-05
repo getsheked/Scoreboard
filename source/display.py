@@ -109,6 +109,19 @@ def drawGame(canvas, fonts, game):
     graphics.DrawText(
         canvas, large, 50, 31, WHITE, home_score
     )
+    drawLogo(
+        canvas,
+        game["league"],
+        game["away_team"],
+        0, 0, 16
+    )
+
+    drawLogo(
+        canvas,
+        game["league"],
+        game["home_team"],
+        canvas.width - 16, 0, 16
+    )
 
 
 def drawUpcoming(canvas, fonts, game):
