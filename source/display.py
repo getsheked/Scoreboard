@@ -4,6 +4,7 @@ from pathlib import Path
 from rgbmatrix import RGBMatrix, RGBMatrixOptions, graphics
 
 from settings import displaySettings, pullDataSettings, config
+from teams import abbreviateTeam
 
 FONT_DIR = Path(__file__).parent / "fonts"
 
@@ -73,9 +74,8 @@ def drawClock(canvas, fonts):
 def drawGame(canvas, fonts, game):
     small, large = fonts
 
-    away = str(game["away_team"])
-    home = str(game["home_team"])
-
+    away_team = abbreviateTeam(game["away_team"])
+    home_team = abbreviateTeam(game["home_team"])
     away_score = str(game["away_score"])
     home_score = str(game["home_score"])
 
@@ -92,11 +92,11 @@ def drawGame(canvas, fonts, game):
     )
 
     graphics.DrawText(
-        canvas, small, 0, 19, WHITE, away[:9]
+        canvas, small, 0, 19, WHITE, away_team
     )
 
     graphics.DrawText(
-        canvas, small, 0, 31, WHITE, home[:9]
+        canvas, small, 0, 31, WHITE, home_team
     )
 
     graphics.DrawText(
@@ -110,19 +110,20 @@ def drawGame(canvas, fonts, game):
 
 def drawUpcoming(canvas, fonts, game):
     small, large = fonts
-
+    away_team = abbreviateTeam(game["away_team"])
+    home_team = abbreviateTeam(game["home_team"])
     graphics.DrawText(
         canvas, small, 0, 7, RED, "UP NEXT"
     )
 
     graphics.DrawText(
         canvas, small, 0, 15, WHITE,
-        str(game["away_team"])[:12]
+        str(away_team)
     )
 
     graphics.DrawText(
         canvas, small, 0, 23, WHITE,
-        str(game["home_team"])[:12]
+        str(home_team)[:12]
     )
 
     graphics.DrawText(
@@ -149,7 +150,7 @@ def drawStandings(canvas, fonts, group):
     # Shorten conference names
     names = {
         "Atlantic Hockey": "AHA",
-        "Hockey East": "HEA",
+        "Hockey East": "H EAST",
         "Independents": "IND",
         "Metropolitan": "METRO",
         "Atlantic": "ATL",

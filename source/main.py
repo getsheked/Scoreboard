@@ -67,6 +67,10 @@ def main():
             # Add standings screens
             for group in standings:
 
+                # Skip NCAA independent standings
+                if group["league"] == "NCAA" and group["name"] == "Independents":
+                    continue
+
                 teams = group["teams"]
 
                 for i in range(0, len(teams), 3):
