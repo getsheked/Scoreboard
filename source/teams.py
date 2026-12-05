@@ -1,6 +1,11 @@
 import re
 
 TEAM_ABBREVIATIONS = {
+    "MIN": "MIN",
+    "NJD": "NJ",
+    "TBL": "TB",
+    "LAK": "LA",
+    "SJS": "SJ",
     # Hockey East
     "Maine": "ME",
     "Boston College": "BC",
@@ -34,6 +39,19 @@ TEAM_ABBREVIATIONS = {
     "Miami": "Miami",
     "Omaha": "UNO",
     "Arizona State": "ASU",
+    'RIT':"RIT",
+    'Canisius':"CAN",
+    'Sacred Heart': "SHU",
+    'Air Force':"USAFA",
+    'Holy Cross':"H CROSS",
+    'Robert Morris':"RMU",
+    "Niagara":"NIAG",
+    'Army':"Army",
+
+
+
+
+
 }
 
 def normalizeTeam(team):
