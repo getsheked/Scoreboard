@@ -133,3 +133,64 @@ def drawUpcoming(canvas, fonts, game):
         canvas, small, 40, 7, RED,
         str(game["game_date"])[5:12]
     )
+def drawStandings(canvas, fonts, group):
+
+    small, large = fonts
+
+    white = graphics.Color(255, 255, 255)
+    yellow = graphics.Color(255, 200, 0)
+    green = graphics.Color(0, 255, 0)
+    gray = graphics.Color(120, 120, 120)
+
+    league = group["league"]
+    name = group["name"]
+    teams = group["teams"]
+
+    # Shorten conference names
+    names = {
+        "Atlantic Hockey": "AHA",
+        "Hockey East": "HEA",
+        "Independents": "IND",
+        "Metropolitan": "METRO",
+        "Atlantic": "ATL",
+        "Central": "CENTRAL",
+        "Pacific": "PACIFIC"
+    }
+
+    name = names.get(name, name.upper())
+
+    # Draw header
+    title = f"{league} {name}"
+
+    graphics.DrawText(
+        canvas, small, 0, 7, yellow, title[:12]
+    )
+
+    # Draw up to three teams
+    for i, team in enumerate(teams[:3]):
+
+        y = 15 + (i * 8)
+
+        if league == "NHL":
+            rank = team.get("division_rank", i + 1)
+        else:
+            rank = team.get("conference_rank", i + 1)
+
+        team_name = team["team"][:6]
+        points = str(team.get("points", ""))
+
+        color = green if rank == 1 else white
+
+        graphics.DrawText(
+            canvas, small, 0, y, gray, str(rank)
+        )
+
+        graphics.DrawText(
+            canvas, small, 10, y, color, team_name
+        )
+
+        graphics.DrawText(
+            canvas, small,
+            canvas.width - len(points) * 5,
+            y, white, points
+        )

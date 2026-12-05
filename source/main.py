@@ -66,8 +66,17 @@ def main():
 
             # Add standings screens
             for group in standings:
-                screens.append(("standings", group))
 
+                teams = group["teams"]
+
+                for i in range(0, len(teams), 3):
+                    page = {
+                        "league": group["league"],
+                        "name": group["name"],
+                        "teams": teams[i:i + 3]
+                    }
+
+                    screens.append(("standings", page))
             # Rotate screens
             if time.monotonic() - last_rotation >= rotation_interval:
                 screen_index += 1
