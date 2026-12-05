@@ -1,4 +1,3 @@
-
 import threading
 import time
 
@@ -7,10 +6,12 @@ from display import (
     loadFonts,
     drawClock,
     drawGame,
-    drawUpcoming
+    drawUpcoming,
+    drawStandings
 )
 
 from scores import dataLoop, getScores
+from standings import standingsLoop, getStandings
 
 
 def main():
@@ -20,13 +21,22 @@ def main():
 
     stop_event = threading.Event()
 
+    # Scores update every 10 seconds
     data_thread = threading.Thread(
         target=dataLoop,
         args=(stop_event, 10),
         daemon=True
     )
 
+    # Standings update every 5 minutes
+    standings_thread = threading.Thread(
+        target=standingsLoop,
+        args=(stop_event, 300),
+        daemon=True
+    )
+
     data_thread.start()
+    standings_thread.start()
 
     screen_index = 0
     last_rotation = time.monotonic()
@@ -36,6 +46,7 @@ def main():
         while not stop_event.is_set():
 
             scores = getScores()
+            standings = getStandings()
 
             today = scores["today"]
             upcoming = scores["upcoming"]
@@ -53,29 +64,33 @@ def main():
             for game in previous:
                 screens.append(("game", game))
 
-            # Rotate screens every 5 seconds
+            # Add standings screens
+            for group in standings:
+                screens.append(("standings", group))
+
+            # Rotate screens
             if time.monotonic() - last_rotation >= rotation_interval:
                 screen_index += 1
                 last_rotation = time.monotonic()
 
             screen_index %= len(screens)
 
-            screen_type, game = screens[screen_index]
+            screen_type, data = screens[screen_index]
 
-            # Clear the offscreen canvas
             canvas.Clear()
 
-            # Draw the selected screen
             if screen_type == "clock":
                 drawClock(canvas, fonts)
 
             elif screen_type == "game":
-                drawGame(canvas, fonts, game)
+                drawGame(canvas, fonts, data)
 
             elif screen_type == "upcoming":
-                drawUpcoming(canvas, fonts, game)
+                drawUpcoming(canvas, fonts, data)
 
-            # Send the canvas to the physical display
+            elif screen_type == "standings":
+                drawStandings(canvas, fonts, data)
+
             canvas = matrix.SwapOnVSync(canvas)
 
             stop_event.wait(0.1)
@@ -85,10 +100,12 @@ def main():
 
     finally:
         stop_event.set()
+
         data_thread.join(timeout=2)
+        standings_thread.join(timeout=2)
+
         matrix.Clear()
 
 
 if __name__ == "__main__":
     main()
-
