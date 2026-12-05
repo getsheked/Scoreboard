@@ -177,7 +177,7 @@ def drawStandings(canvas, fonts, group):
         else:
             rank = team.get("conference_rank", i + 1)
 
-        team_name = team["team"][:6]
+        team_name = abbreviateTeam(team["team"])
         points = str(team.get("points", ""))
 
         color = green if rank == 1 else white
