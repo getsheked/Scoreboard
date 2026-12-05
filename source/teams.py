@@ -47,6 +47,8 @@ TEAM_ABBREVIATIONS = {
     'Robert Morris':"RMU",
     "Niagara":"NIAG",
     'Army':"Army",
+    'Bentley':"BENT",
+
 
 
 
