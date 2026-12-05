@@ -7,7 +7,6 @@ TEAM_ABBREVIATIONS = {
     "LAK": "LA",
     "SJS": "SJ",
     # Hockey East
-    "Maine": "ME",
     "Boston College": "BC",
     "Boston University": "BU",
     "Boston U.": "BU",
@@ -17,43 +16,45 @@ TEAM_ABBREVIATIONS = {
     "New Hampshire": "UNH",
     "Northeastern": "NU",
     "Providence": "PROV",
-    "Vermont": "UVM",
     "Merrimack": "MC",
 
     # Big Ten
     "Minnesota": "MINN",
-    "Michigan": "MICH",
-    "Michigan State": "MSU",
+    "Michigan": "Michigan",
+    "Michigan State": "Mich St.",
     "Ohio State": "OSU",
-    "Penn State": "PSU",
+    "Penn State": "Penn St.",
     "Notre Dame": "ND",
     "Wisconsin": "WISC",
 
     # NCHC
-    "North Dakota": "UND",
-    "Denver": "DU",
+    "North Dakota": "N. Dakota",
     "Colorado College": "CC",
     "Minnesota Duluth": "UMD",
     "St. Cloud State": "SCSU",
-    "Western Michigan": "WMU",
+    "Western Michigan": "West. MI",
     "Miami": "Miami",
-    "Omaha": "UNO",
     "Arizona State": "ASU",
     'RIT':"RIT",
-    'Canisius':"CAN",
     'Sacred Heart': "SHU",
     'Air Force':"USAFA",
-    'Holy Cross':"H CROSS",
+    'Holy Cross':"H Cross",
     'Robert Morris':"RMU",
-    "Niagara":"NIAG",
     'Army':"Army",
-    'Bentley':"BENT",
+    "St Thomas":"EVIL"
+    "Augustana", "AUG"
+"Bemidji State":"Bemidji",
+"Bowling Green":"Bowling",
+"Ferris State": "Ferris",
+"Lake Superior State": "LSSU",
+"Michigan Tech": "MI Tech",
+"Minnesota State": "Mankato",
+"Northern Michigan": "North. MI",
 
-
-
-
-
-
+"Clarkson": "Clarkson",
+"Dartmouth":"Dart.",
+"Quinnipiac":"Quinn",
+"St. Lawrence":"SLU",
 }
 
 def normalizeTeam(team):
