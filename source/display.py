@@ -75,12 +75,19 @@ def drawClock(canvas, fonts):
 
 
 def drawGame(canvas, fonts, game):
+
     small, large = fonts
+
+    league = game["league"]
 
     away_team = abbreviateTeam(game["away_team"])
     home_team = abbreviateTeam(game["home_team"])
+
     away_score = str(game["away_score"])
     home_score = str(game["home_score"])
+
+    width = canvas.width
+    middle = width // 2
 
     status = str(game["game_state"])
 
@@ -90,65 +97,114 @@ def drawGame(canvas, fonts, game):
             f"{game['time_remaining']}"
         )
 
-    graphics.DrawText(
-        canvas, small, 0, 7, YELLOW, status
+    # Game status
+    drawCenteredText(
+        canvas, small, status[:width // 5],
+        middle, 7, YELLOW
     )
 
-    graphics.DrawText(
-        canvas, small, 0, 19, WHITE, away_team
-    )
-
-    graphics.DrawText(
-        canvas, small, 0, 31, WHITE, home_team
-    )
-
-    graphics.DrawText(
-        canvas, large, 50, 19, WHITE, away_score
-    )
-
-    graphics.DrawText(
-        canvas, large, 50, 31, WHITE, home_score
-    )
+    # Away team logo
     drawLogo(
-        canvas,
-        game["league"],
-        game["away_team"],
-        0, 0, 16
+        canvas, league, game["away_team"],
+        1, 9, 14
     )
 
+    # Home team logo
     drawLogo(
+        canvas, league, game["home_team"],
+        middle + 1, 9, 14
+    )
+
+    # Away score
+    drawCenteredText(
+        canvas, large, away_score,
+        middle - 8, 21, WHITE, 6
+    )
+
+    # Home score
+    drawCenteredText(
+        canvas, large, home_score,
+        width - 8, 21, WHITE, 6
+    )
+
+    # Away team name
+    drawCenteredText(
+        canvas, small, away_team[:6],
+        middle // 2, 31, WHITE
+    )
+
+    # Home team name
+    drawCenteredText(
+        canvas, small, home_team[:6],
+        middle + middle // 2, 31, WHITE
+    )
+
+    # Vertical divider
+    graphics.DrawLine(
         canvas,
-        game["league"],
-        game["home_team"],
-        canvas.width - 16, 0, 16
+        middle, 9,
+        middle, 31,
+        graphics.Color(60, 60, 60)
     )
 
 
 def drawUpcoming(canvas, fonts, game):
+
     small, large = fonts
+
+    league = game["league"]
+
     away_team = abbreviateTeam(game["away_team"])
     home_team = abbreviateTeam(game["home_team"])
-    graphics.DrawText(
-        canvas, small, 0, 7, RED, "UP NEXT"
+
+    width = canvas.width
+    middle = width // 2
+
+    away_center = width // 4
+    home_center = width * 3 // 4
+
+    date = str(game["game_date"])[5:10]
+
+    # Header
+    drawCenteredText(
+        canvas, small, f"NEXT {date}",
+        middle, 7, RED
     )
 
-    graphics.DrawText(
-        canvas, small, 0, 15, WHITE,
-        str(away_team)
+    # Away logo
+    drawLogo(
+        canvas, league, game["away_team"],
+        away_center - 7, 8, 14
     )
 
-    graphics.DrawText(
-        canvas, small, 0, 23, WHITE,
-        str(home_team)[:12]
+    # Home logo
+    drawLogo(
+        canvas, league, game["home_team"],
+        home_center - 7, 8, 14
     )
 
-    graphics.DrawText(
-        canvas, small, 0, 31, GREEN,
-        str(game["game_state"])[:12]
+    # VS indicator
+    drawCenteredText(
+        canvas, small, "VS",
+        middle, 16, GRAY
     )
-    graphics.DrawText(
-        canvas, small, 40, 7, RED,
-        str(game["game_date"])[5:12]
+
+    # Team names
+    drawCenteredText(
+        canvas, small, away_team[:6],
+        away_center, 24, WHITE
+    )
+
+    drawCenteredText(
+        canvas, small, home_team[:6],
+        home_center, 24, WHITE
+    )
+
+    # Start time
+    drawCenteredText(
+        canvas, small,
+        str(game["game_state"])[:12],
+        middle, 31, GREEN
     )
 
 
@@ -249,3 +305,14 @@ def drawLogo(canvas, league, team, x, y, size=16):
 
     if logo is not None:
         canvas.SetImage(logo, x, y)
+def drawCenteredText(canvas, font, text, center_x,
+                     y, color, char_width=5):
+
+    text = str(text)
+    text_width = len(text) * char_width
+
+    x = center_x - text_width // 2
+
+    graphics.DrawText(
+        canvas, font, x, y, color, text
+    )
