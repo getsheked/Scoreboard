@@ -1,5 +1,9 @@
 from datetime import datetime
 from pathlib import Path
+from PIL import Image
+from pathlib import Path
+from functools import lru_cache
+from teams import abbreviateTeam
 
 from rgbmatrix import RGBMatrix, RGBMatrixOptions, graphics
 
@@ -195,3 +199,38 @@ def drawStandings(canvas, fonts, group):
             canvas.width - len(points) * 5,
             y, white, points
         )
+
+    LOGO_DIR = Path(__file__).resolve().parent.parent / "logos"
+    @lru_cache(maxsize=256)
+    def loadLogo(league, team, size=16):
+
+        team = abbreviateTeam(team)
+
+        path = LOGO_DIR / league.upper() / f"{team}.png"
+
+        if not path.exists():
+            return None
+
+        with Image.open(path) as source:
+            image = source.convert("RGBA")
+
+        image.thumbnail(
+            (size, size),
+            Image.Resampling.LANCZOS
+        )
+
+        background = Image.new("RGB", (size, size), (0, 0, 0))
+
+        x = (size - image.width) // 2
+        y = (size - image.height) // 2
+
+        background.paste(image, (x, y), image)
+
+        return background
+
+    def drawLogo(canvas, league, team, x, y, size=16):
+
+        logo = loadLogo(league, team, size)
+
+        if logo is not None:
+            canvas.SetImage(logo, x, y)
