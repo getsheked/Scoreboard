@@ -70,4 +70,4 @@ def abbreviateTeam(team):
 
     print(f"Unrecognized team: {team!r}")
 
-    return team[:6].upper()
+    return team[:8].upper()
