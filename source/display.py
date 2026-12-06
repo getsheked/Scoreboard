@@ -243,8 +243,8 @@ def drawStandings(canvas, fonts, group):
         canvas, small, 0, 7, yellow, title[:12]
     )
 
-    # Draw up to three teams
-    for i, team in enumerate(teams[:3]):
+    # Draw up to 4 teams
+    for i, team in enumerate(teams[:4]):
 
         y = 15 + (i * 8)
 
@@ -259,15 +259,15 @@ def drawStandings(canvas, fonts, group):
         color = green if rank == 1 else white
 
         graphics.DrawText(
-            canvas, small, 0, y, gray, str(rank)
+            canvas, xsmall, 0, y, gray, str(rank)
         )
 
         graphics.DrawText(
-            canvas, small, 10, y, color, team_name
+            canvas, xsmall, 10, y, color, team_name
         )
 
         graphics.DrawText(
-            canvas, small,
+            canvas, xsmall,
             canvas.width - len(points) * 5,
             y, white, points
         )

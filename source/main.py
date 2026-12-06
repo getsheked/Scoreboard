@@ -74,11 +74,11 @@ def main():
             for group in standings:
                 teams = group["teams"]
 
-                for i in range(0, len(teams), 3):
+                for i in range(0, len(teams), 4):
                     page = {
                         "league": group["league"],
                         "name": group["name"],
-                        "teams": teams[i:i + 3]
+                        "teams": teams[i:i + 4]
                         }
 
                     screens.append(("standings", page))
