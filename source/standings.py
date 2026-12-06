@@ -6,6 +6,8 @@ import copy
 
 from bs4 import BeautifulSoup
 
+from settings import pullDataSettings
+from teams import abbreviateTeam
 
 # API and website URLs
 NHL_URL = "https://api-web.nhle.com/v1/standings/now"
@@ -187,13 +189,50 @@ def updateStandings():
             print(f"Error updating {league} standings:", error)
 
 
-def getStandings():
+def getStandings(favorites_only=True):
 
     with standings_lock:
-        return copy.deepcopy(
+        groups = copy.deepcopy(
             standings_data["NCAA"] +
             standings_data["NHL"]
         )
+
+    if not favorites_only:
+        return groups
+
+    NHL, NCAA, clock = pullDataSettings()
+
+    favorites = {
+        "NHL": NHL.strip(),
+        "NCAA": NCAA.strip()
+    }
+
+    filtered = []
+
+    for group in groups:
+
+        league = group["league"]
+
+        # Skip independent standings
+        if group["name"] == "Independents":
+            continue
+
+        favorite = favorites.get(league, "")
+
+        # Skip leagues without a configured favorite
+        if favorite.lower() in ["none", ""]:
+            continue
+
+        favorite = abbreviateTeam(favorite).upper()
+
+        # Check if the group contains a favorite team
+        if any(
+            abbreviateTeam(team["team"]).upper() == favorite
+            for team in group["teams"]
+        ):
+            filtered.append(group)
+
+    return filtered
 
 
 def standingsLoop(stop_event, interval=300):

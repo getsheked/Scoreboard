@@ -12,7 +12,8 @@ from display import (
 
 from scores import dataLoop, getScores
 from standings import standingsLoop, getStandings
-
+from settings import getFavoriteTeams
+from teams import abbreviateTeam
 
 def main():
     matrix = initMatrix()
@@ -42,6 +43,11 @@ def main():
     last_rotation = time.monotonic()
     rotation_interval = 5
 
+    favorite_teams = {
+        abbreviateTeam(team).upper()
+        for team in getFavoriteTeams()
+    }
+
     try:
         while not stop_event.is_set():
 
@@ -66,11 +72,6 @@ def main():
 
             # Add standings screens
             for group in standings:
-
-                # Skip NCAA independent standings
-                if group["league"] == "NCAA" and group["name"] == "Independents":
-                    continue
-
                 teams = group["teams"]
 
                 for i in range(0, len(teams), 3):
@@ -78,9 +79,11 @@ def main():
                         "league": group["league"],
                         "name": group["name"],
                         "teams": teams[i:i + 3]
-                    }
+                        }
 
                     screens.append(("standings", page))
+
+                screens.append(("standings", page))
             # Rotate screens
             if time.monotonic() - last_rotation >= rotation_interval:
                 screen_index += 1
