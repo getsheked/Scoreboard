@@ -152,16 +152,16 @@ def drawUpcoming(canvas, fonts, game):
     # Header
 
 
-    logo_size = 28
+    logo_size = 35
 
     drawLogo(
         canvas, league, game["away_team"],
-        away_center - logo_size // 2, 6, logo_size
+        away_center - logo_size // 2, 0, logo_size
     )
 
     drawLogo(
         canvas, league, game["home_team"],
-        home_center - logo_size // 2, 6, logo_size
+        home_center - logo_size // 2, 0, logo_size
     )
 
     drawCenteredText(canvas, xsmall, 5, 7, GREEN, f"NEXT {date}")
