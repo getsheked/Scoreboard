@@ -78,7 +78,7 @@ def drawClock(canvas, fonts):
 
 
 def drawGame(canvas, fonts, game):
-    xmall, small, large = fonts
+    xsmall, small, large = fonts
 
     league = game["league"]
 
@@ -105,13 +105,13 @@ def drawGame(canvas, fonts, game):
     # Away team logo
     drawLogo(
         canvas, league, game["away_team"],
-        1, 9, 14
+        1, 9, 20
     )
 
     # Home team logo
     drawLogo(
         canvas, league, game["home_team"],
-        middle + 1, 9, 14
+        middle + 1, 9, 20
     )
 
     # Away score
@@ -152,7 +152,7 @@ def drawUpcoming(canvas, fonts, game):
     # Header
 
 
-    logo_size = 35
+    logo_size = 32
 
     drawLogo(
         canvas, league, game["away_team"],
