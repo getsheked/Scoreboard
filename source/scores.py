@@ -2,12 +2,14 @@ import re
 import threading
 import traceback
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
 from settings import gameFormatToday, getNextGames, previousGame
+from settings import pullDataSettings
 
 scoreboard = {
     "today": [],
@@ -49,6 +51,7 @@ def fillNCAAscores():
 
         match = re.search(r"Per\.\s*(\d+)\s*(\d+:\d+)", status)
         start_match = re.search(r"\b\d{1,2}:\d{2}\s*(?:ET|CT|MT|PT|AT|HT)\b", " ".join(values[5:]))
+
         if match:
             period = match.group(1)
             time_remaining = match.group(2)
@@ -61,6 +64,8 @@ def fillNCAAscores():
             game_state = "Intermission"
         else:
             game_state = status
+
+        game_state = convertCollegeTime(game_date, game_state)
 
         games.append({
             "league": "NCAA",
@@ -298,6 +303,51 @@ def updateScores():
 
     with data_lock:
         scoreboard = new_data
+
+
+def convertCollegeTime(game_date, game_time):
+    timezones = {
+        "ET": "America/New_York",
+        "CT": "America/Chicago",
+        "MT": "America/Denver",
+        "PT": "America/Los_Angeles",
+        "AT": "America/Anchorage",
+        "AKT": "America/Anchorage"
+    }
+
+    match = re.fullmatch(
+        r"(\d{1,2}:\d{2})\s*(AM|PM)?\s*([A-Z]+)",
+        game_time.strip().upper()
+    )
+
+    if not match:
+        return game_time
+
+    time, meridiem, timezone = match.groups()
+
+    if timezone not in timezones:
+        return game_time
+
+    # Assume PM if AM/PM is not provided
+    meridiem = meridiem or "PM"
+
+    game_datetime = datetime.strptime(
+        f"{game_date} {time} {meridiem}",
+        "%Y-%m-%d %I:%M %p"
+    )
+
+    game_datetime = game_datetime.replace(
+        tzinfo=ZoneInfo(timezones[timezone])
+    )
+
+    local_time = game_datetime.astimezone()
+
+    _, _, clock = pullDataSettings()
+
+    if clock == "12":
+        return local_time.strftime("%I:%M %p").lstrip("0")
+
+    return local_time.strftime("%H:%M")
 
 
 def getScores():
