@@ -100,7 +100,7 @@ def drawGame(canvas, fonts, game):
         )
 
     # Game status
-    drawCenteredText(
+    graphics.DrawText(
         canvas, small, status[:width // 5],
         middle, 7, YELLOW
     )
