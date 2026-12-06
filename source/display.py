@@ -41,7 +41,7 @@ def initMatrix():
 
 def loadFonts():
     xsmall=graphics.Font()
-    xsmall=graphics.LoadFont(str(FONT_DIR / "4x6.bdf"))
+    xsmall.LoadFont(str(FONT_DIR / "4x6.bdf"))
     small = graphics.Font()
     small.LoadFont(str(FONT_DIR / "5x7.bdf"))
     large = graphics.Font()
