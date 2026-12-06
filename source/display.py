@@ -191,10 +191,7 @@ def drawUpcoming(canvas, fonts, game):
     )
 
     # Team names
-    drawCenteredText(
-        canvas, xsmall, away_team[:6],
-        8, 30, WHITE
-    )
+    drawCenteredText(canvas,xsmall,away_team[:6],48,5,WHITE)
     drawCenteredText(canvas,xsmall,home_team[:6],16,5,WHITE)
 
 
