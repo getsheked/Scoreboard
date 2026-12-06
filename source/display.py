@@ -47,7 +47,7 @@ def loadFonts():
     large = graphics.Font()
     large.LoadFont(str(FONT_DIR / "6x10.bdf"))
 
-    return small, large
+    return xsmall, small, large
 
 
 def drawClock(canvas, fonts):
