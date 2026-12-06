@@ -171,7 +171,7 @@ def drawUpcoming(canvas, fonts, game):
     # Header
     drawCenteredText(
         canvas, xsmall, f"NEXT {date}",
-        0, 7, RED
+        10, 7, RED
     )
 
     # Away logo
@@ -207,7 +207,7 @@ def drawUpcoming(canvas, fonts, game):
     drawCenteredText(
         canvas, xsmall,
         str(game["game_state"])[:12],
-        54, 31, GREEN
+        50, 7, GREEN
     )
 
 
