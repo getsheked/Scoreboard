@@ -246,7 +246,7 @@ def drawStandings(canvas, fonts, group):
     # Draw up to 4 teams
     for i, team in enumerate(teams[:4]):
 
-        y = 15 + (i * 8)
+        y = 15 + (i * 6)
 
         if league == "NHL":
             rank = team.get("division_rank", i + 1)
