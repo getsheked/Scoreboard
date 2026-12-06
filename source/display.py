@@ -100,10 +100,7 @@ def drawGame(canvas, fonts, game):
         )
 
     # Game status
-    graphics.DrawText(
-        canvas, small, status[:width // 5],
-        middle, 7, YELLOW
-    )
+    drawCenteredText(canvas, small, 7, 7, RED, status[:width // 5])
 
     # Away team logo
     drawLogo(
