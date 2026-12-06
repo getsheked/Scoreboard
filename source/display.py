@@ -51,7 +51,7 @@ def loadFonts():
 
 
 def drawClock(canvas, fonts):
-    small, large = fonts
+    xmall, small, large = fonts
     now = datetime.now()
 
     NHL, NCAA, clock = pullDataSettings()
@@ -79,7 +79,7 @@ def drawClock(canvas, fonts):
 
 def drawGame(canvas, fonts, game):
 
-    small, large = fonts
+    xmall, small, large = fonts
 
     league = game["league"]
 
@@ -212,7 +212,7 @@ def drawUpcoming(canvas, fonts, game):
 
 
 def drawStandings(canvas, fonts, group):
-    small, large = fonts
+    xsmall, small, large = fonts
 
     white = graphics.Color(255, 255, 255)
     yellow = graphics.Color(255, 200, 0)
