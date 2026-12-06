@@ -44,6 +44,12 @@ def refreshSettings():
     return scores, display, rotation
 
 
+def standingsRotationSettings():
+    return config.getfloat(
+        "Refresh", "StandingsRotation", fallback=2
+    )
+
+
 def getFavoriteTeams():
     NHL, NCAA, clock = pullDataSettings()
 

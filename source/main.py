@@ -9,11 +9,12 @@ from display import (
     drawUpcoming,
     drawStandings
 )
-
 from scores import dataLoop, getScores
-from standings import standingsLoop, getStandings
 from settings import getFavoriteTeams
+from settings import standingsRotationSettings
+from standings import standingsLoop, getStandings
 from teams import abbreviateTeam
+
 
 def main():
     matrix = initMatrix()
@@ -42,6 +43,7 @@ def main():
     screen_index = 0
     last_rotation = time.monotonic()
     rotation_interval = 5
+    standings_rotation = standingsRotationSettings()
 
     favorite_teams = {
         abbreviateTeam(team).upper()
@@ -79,15 +81,22 @@ def main():
                         "league": group["league"],
                         "name": group["name"],
                         "teams": teams[i:i + 4]
-                        }
+                    }
 
                     screens.append(("standings", page))
 
                 screens.append(("standings", page))
             # Rotate screens
-            if time.monotonic() - last_rotation >= rotation_interval:
-                screen_index += 1
-                last_rotation = time.monotonic()
+            screen_type, data = screens[screen_index]
+
+            if screen_type == "standings":
+                rotation_time = standings_rotation
+            else:
+                rotation_time = rotation_time
+
+            if time.monotonic() - last_switch >= rotation_time:
+                screen_index = (screen_index + 1) % len(screens)
+                last_switch = time.monotonic()
 
             screen_index %= len(screens)
 
