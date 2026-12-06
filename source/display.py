@@ -195,12 +195,12 @@ def drawUpcoming(canvas, fonts, game):
     # Team names
     drawCenteredText(
         canvas, xsmall, away_team[:6],
-    56, 24, WHITE
+    56, 30, WHITE
     )
 
     drawCenteredText(
         canvas, xsmall, home_team[:6],
-        8, 24, WHITE
+        7, 30, WHITE
     )
 
     # Start time
