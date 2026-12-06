@@ -224,7 +224,7 @@ def fillnhl():
                 game_state = "Final"
 
             elif status in ["FUT", "PRE"]:
-                game_state = local_start.strftime("%I:%M %p %Z")
+                game_state = local_start.strftime("%I:%M %p")
 
             else:
                 game_state = status
