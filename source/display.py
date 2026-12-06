@@ -174,16 +174,16 @@ def drawUpcoming(canvas, fonts, game):
         10, 7, RED
     )
 
-    # Away logo
+    logo_size = 20
+
     drawLogo(
         canvas, league, game["away_team"],
-        away_center - 7, 8, 14
+        away_center - logo_size // 2, 7, logo_size
     )
 
-    # Home logo
     drawLogo(
         canvas, league, game["home_team"],
-        home_center - 7, 8, 14
+        home_center - logo_size // 2, 7, logo_size
     )
 
     # VS indicator
@@ -207,8 +207,7 @@ def drawUpcoming(canvas, fonts, game):
     drawCenteredText(
         canvas, xsmall,
         str(game["game_state"])[:12],
-        50, 7, GREEN
-    )
+        60, 31, GREEN)
 
 
 def drawStandings(canvas, fonts, group):
