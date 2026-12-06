@@ -207,7 +207,7 @@ def drawUpcoming(canvas, fonts, game):
     drawCenteredText(
         canvas, xsmall,
         str(game["game_state"])[:12],
-        54, 31, GREEN
+        60, 31, GREEN
     )
 
 
