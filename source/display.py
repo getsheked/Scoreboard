@@ -40,7 +40,7 @@ def initMatrix():
 
 
 def loadFonts():
-    xsmall=graphics.Font()
+    xsmall = graphics.Font()
     xsmall.LoadFont(str(FONT_DIR / "4x6.bdf"))
     small = graphics.Font()
     small.LoadFont(str(FONT_DIR / "5x7.bdf"))
@@ -78,7 +78,6 @@ def drawClock(canvas, fonts):
 
 
 def drawGame(canvas, fonts, game):
-
     xmall, small, large = fonts
 
     league = game["league"]
@@ -152,7 +151,6 @@ def drawGame(canvas, fonts, game):
 
 
 def drawUpcoming(canvas, fonts, game):
-
     xsmall, small, large = fonts
 
     league = game["league"]
@@ -195,7 +193,7 @@ def drawUpcoming(canvas, fonts, game):
     # Team names
     drawCenteredText(
         canvas, xsmall, away_team[:6],
-    8, 30, WHITE
+        8, 30, WHITE
     )
 
     drawCenteredText(
@@ -307,9 +305,10 @@ def drawLogo(canvas, league, team, x, y, size=16):
 
     if logo is not None:
         canvas.SetImage(logo, x, y)
+
+
 def drawCenteredText(canvas, font, text, center_x,
                      y, color, char_width=5):
-
     text = str(text)
     text_width = len(text) * char_width
 
@@ -318,3 +317,5 @@ def drawCenteredText(canvas, font, text, center_x,
     graphics.DrawText(
         canvas, font, x, y, color, text
     )
+
+
