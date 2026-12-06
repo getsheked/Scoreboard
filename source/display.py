@@ -302,8 +302,8 @@ def drawLogo(canvas, league, team, x, y, size=16):
         canvas.SetImage(logo, x, y)
 
 
-def drawCenteredText(canvas, font, text,
-                     center_x, center_y, color):
+def drawCenteredText(canvas, font, center_x,
+                     center_y, color, text):
 
     text = str(text)
 
