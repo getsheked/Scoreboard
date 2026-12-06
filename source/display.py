@@ -174,7 +174,7 @@ def drawUpcoming(canvas, fonts, game):
         10, 7, RED
     )
 
-    logo_size = 30
+    logo_size = 28
 
     drawLogo(
         canvas, league, game["away_team"],
@@ -195,12 +195,12 @@ def drawUpcoming(canvas, fonts, game):
     # Team names
     drawCenteredText(
         canvas, xsmall, away_team[:6],
-    59, 24, WHITE
+    56, 24, WHITE
     )
 
     drawCenteredText(
         canvas, xsmall, home_team[:6],
-        5, 24, WHITE
+        8, 24, WHITE
     )
 
     # Start time
