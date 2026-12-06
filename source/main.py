@@ -92,7 +92,7 @@ def main():
             if screen_type == "standings":
                 rotation_time = standings_rotation
             else:
-                rotation_time = rotation_time
+                rotation_time = rotation_interval
 
             if time.monotonic() - last_switch >= rotation_time:
                 screen_index = (screen_index + 1) % len(screens)
