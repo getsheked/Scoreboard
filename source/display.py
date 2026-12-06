@@ -165,11 +165,12 @@ def drawUpcoming(canvas, fonts, game):
     home_center = width * 3 // 4
 
     date = str(game["game_date"])[5:10]
-
+    #graphics.DrawText(
+    #    canvas, font, x, y, color, text
+    #)
     # Header
     drawCenteredText(
-        canvas, xsmall, f"NEXT {date}",
-        7, 7, RED
+        canvas, xsmall, 7,7,RED,f"NEXT {date}"
     )
 
     logo_size = 28
