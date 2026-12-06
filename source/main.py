@@ -1,3 +1,4 @@
+
 import threading
 import time
 
@@ -9,11 +10,10 @@ from display import (
     drawUpcoming,
     drawStandings
 )
+
 from scores import dataLoop, getScores
-from settings import getFavoriteTeams
-from settings import standingsRotationSettings
+from settings import refreshSettings, standingsRotationSettings
 from standings import standingsLoop, getStandings
-from teams import abbreviateTeam
 
 
 def main():
@@ -23,10 +23,17 @@ def main():
 
     stop_event = threading.Event()
 
-    # Scores update every 10 seconds
+    # Load refresh settings
+    scores_interval, display_interval, rotation_interval = (
+        refreshSettings()
+    )
+
+    standings_rotation = standingsRotationSettings()
+
+    # Scores update thread
     data_thread = threading.Thread(
         target=dataLoop,
-        args=(stop_event, 10),
+        args=(stop_event, scores_interval),
         daemon=True
     )
 
@@ -42,13 +49,6 @@ def main():
 
     screen_index = 0
     last_rotation = time.monotonic()
-    rotation_interval = 5
-    standings_rotation = standingsRotationSettings()
-
-    favorite_teams = {
-        abbreviateTeam(team).upper()
-        for team in getFavoriteTeams()
-    }
 
     try:
         while not stop_event.is_set():
@@ -74,9 +74,11 @@ def main():
 
             # Add standings screens
             for group in standings:
+
                 teams = group["teams"]
 
                 for i in range(0, len(teams), 4):
+
                     page = {
                         "league": group["league"],
                         "name": group["name"],
@@ -85,23 +87,31 @@ def main():
 
                     screens.append(("standings", page))
 
-                screens.append(("standings", page))
-            # Rotate screens
+            # Ensure screen index is valid
+            screen_index %= len(screens)
+
             screen_type, data = screens[screen_index]
 
+            # Determine rotation duration
             if screen_type == "standings":
                 rotation_time = standings_rotation
             else:
                 rotation_time = rotation_interval
 
-            if time.monotonic() - last_switch >= rotation_time:
-                screen_index = (screen_index + 1) % len(screens)
-                last_switch = time.monotonic()
+            # Rotate screens
+            now = time.monotonic()
 
-            screen_index %= len(screens)
+            if now - last_rotation >= rotation_time:
+
+                screen_index = (
+                    screen_index + 1
+                ) % len(screens)
+
+                last_rotation = now
 
             screen_type, data = screens[screen_index]
 
+            # Draw current screen
             canvas.Clear()
 
             if screen_type == "clock":
@@ -118,7 +128,7 @@ def main():
 
             canvas = matrix.SwapOnVSync(canvas)
 
-            stop_event.wait(0.1)
+            stop_event.wait(display_interval)
 
     except KeyboardInterrupt:
         print("Shutting down")
