@@ -118,28 +118,12 @@ def drawGame(canvas, fonts, game):
     )
 
     # Away score
-    drawCenteredText(
-        canvas, large, away_score,
-        middle - 8, 21, WHITE,
-    )
-
-    # Home score
-    drawCenteredText(
-        canvas, large, home_score,
-        width - 8, 21, WHITE,
-    )
-
+    drawCenteredText(canvas,large,16,16,YELLOW,away_score)
+    drawCenteredText(canvas, large, 16, 16, YELLOW, home_score)
     # Away team name
-    drawCenteredText(
-        canvas, small, away_team[:6],
-        middle // 2, 31, WHITE
-    )
-
+    drawCenteredText(canvas, small, 16, 16, WHITE, away_score[:6])
+    drawCenteredText(canvas, small, 16, 16, WHITE, home_score[:6])
     # Home team name
-    drawCenteredText(
-        canvas, small, home_team[:6],
-        middle + middle // 2, 31, WHITE
-    )
 
     # Vertical divider
     graphics.DrawLine(
@@ -169,9 +153,8 @@ def drawUpcoming(canvas, fonts, game):
     #    canvas, font, x, y, color, text
     #)
     # Header
-    drawCenteredText(
-        canvas, xsmall, 7,7,RED,f"NEXT {date}"
-    )
+    drawCenteredText(canvas, xsmall, 7, 7, RED, f"NEXT {date}")
+
 
     logo_size = 28
 
@@ -187,16 +170,10 @@ def drawUpcoming(canvas, fonts, game):
 
 
     # Team names
-    drawCenteredText(canvas,xsmall,away_team[:6],16,30,WHITE)
-    drawCenteredText(canvas,xsmall,home_team[:6],48,30,WHITE)
+    drawCenteredText(canvas, xsmall, 7, 7, RED, away_team[:6])
+    drawCenteredText(canvas, xsmall, 7, 7, RED, home_team[:6])
 
-
-    # Start time
-    drawCenteredText(
-        canvas, xsmall,
-        str(game["game_state"])[:12],
-        52, 7, GREEN)
-
+    drawCenteredText(canvas, xsmall, 7, 7, RED, str(game["game_state"])[:12])
 
 def drawStandings(canvas, fonts, group):
     xsmall, small, large = fonts
