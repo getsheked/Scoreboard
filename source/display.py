@@ -200,14 +200,14 @@ def drawUpcoming(canvas, fonts, game):
 
     drawCenteredText(
         canvas, xsmall, home_team[:6],
-        8, 24, WHITE
+        56, 24, WHITE
     )
 
     # Start time
     drawCenteredText(
         canvas, xsmall,
         str(game["game_state"])[:12],
-        57, 7, GREEN)
+        8, 7, GREEN)
 
 
 def drawStandings(canvas, fonts, group):
