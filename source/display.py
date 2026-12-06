@@ -174,16 +174,16 @@ def drawUpcoming(canvas, fonts, game):
         0, 7, RED
     )
 
-    # Away logo
+    logo_size = 20
+
     drawLogo(
         canvas, league, game["away_team"],
-        away_center - 7, 8, 18
+        away_center - logo_size // 2, 7, logo_size
     )
 
-    # Home logo
     drawLogo(
         canvas, league, game["home_team"],
-        home_center - 7, 8, 18
+        home_center - logo_size // 2, 7, logo_size
     )
 
     # VS indicator
