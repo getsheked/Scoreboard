@@ -167,10 +167,10 @@ def drawUpcoming(canvas, fonts, game):
 
 
     # Team names
-    drawCenteredText(canvas, xsmall, 7, 7, RED, away_team[:6])
-    drawCenteredText(canvas, xsmall, 7, 7, RED, home_team[:6])
+    drawCenteredText(canvas, xsmall, 16, 30, RED, away_team[:6])
+    drawCenteredText(canvas, xsmall, 48, 30, RED, home_team[:6])
 
-    drawCenteredText(canvas, xsmall, 7, 7, RED, str(game["game_state"])[:12])
+    drawCenteredText(canvas, xsmall, 48, 7, RED, str(game["game_state"])[:12])
 
 def drawStandings(canvas, fonts, group):
     xsmall, small, large = fonts
