@@ -40,9 +40,10 @@ def initMatrix():
 
 
 def loadFonts():
+    xsmall=graphics.Font()
+    xsmall=graphics.LoadFont(str(FONT_DIR / "4x6.bdf"))
     small = graphics.Font()
     small.LoadFont(str(FONT_DIR / "5x7.bdf"))
-
     large = graphics.Font()
     large.LoadFont(str(FONT_DIR / "6x10.bdf"))
 
@@ -152,7 +153,7 @@ def drawGame(canvas, fonts, game):
 
 def drawUpcoming(canvas, fonts, game):
 
-    small, large = fonts
+    xsmall, small, large = fonts
 
     league = game["league"]
 
@@ -169,7 +170,7 @@ def drawUpcoming(canvas, fonts, game):
 
     # Header
     drawCenteredText(
-        canvas, small, f"NEXT {date}",
+        canvas, xsmall, f"NEXT {date}",
         middle, 7, RED
     )
 
@@ -187,24 +188,24 @@ def drawUpcoming(canvas, fonts, game):
 
     # VS indicator
     drawCenteredText(
-        canvas, small, "VS",
+        canvas, xsmall, "VS",
         middle, 16, GRAY
     )
 
     # Team names
     drawCenteredText(
-        canvas, small, away_team[:6],
+        canvas, xsmall, away_team[:6],
         away_center, 24, WHITE
     )
 
     drawCenteredText(
-        canvas, small, home_team[:6],
+        canvas, xsmall, home_team[:6],
         home_center, 24, WHITE
     )
 
     # Start time
     drawCenteredText(
-        canvas, small,
+        canvas, xsmall,
         str(game["game_state"])[:12],
         middle, 31, GREEN
     )
