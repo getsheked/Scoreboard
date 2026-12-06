@@ -164,7 +164,7 @@ def drawUpcoming(canvas, fonts, game):
         home_center - logo_size // 2, 6, logo_size
     )
 
-    drawCenteredText(canvas, xsmall, 6, 7, RED, f"NEXT {date}")
+    drawCenteredText(canvas, xsmall, 5, 7, RED, f"NEXT {date}")
     # Team names
     drawCenteredText(canvas, xsmall, 16, 30, RED, away_team[:6])
     drawCenteredText(canvas, xsmall, 48, 30, RED, home_team[:6])
