@@ -185,11 +185,6 @@ def drawUpcoming(canvas, fonts, game):
         home_center - logo_size // 2, 6, logo_size
     )
 
-    # VS indicator
-    drawCenteredText(
-        canvas, xsmall, "",
-        middle, 16, GRAY
-    )
 
     # Team names
     drawCenteredText(canvas,xsmall,away_team[:6],16,30,WHITE)
