@@ -226,7 +226,6 @@ def drawStandings(canvas, fonts, group):
 
 LOGO_DIR = Path(__file__).resolve().parent.parent / "logos"
 
-
 @lru_cache(maxsize=256)
 def loadLogo(league, team, size=16):
 
@@ -248,26 +247,30 @@ def loadLogo(league, team, size=16):
 
     image = image.crop(bbox)
 
-    # Resize to maximum available size
-    image = ImageOps.contain(
-        image,
-        (size, size),
+    # Scale every logo to the same height
+    scale = min(
+        size / image.height,
+        30 / image.width
+    )
+
+    new_width = max(1, round(image.width * scale))
+    new_height = max(1, round(image.height * scale))
+
+    image = image.resize(
+        (new_width, new_height),
         Image.Resampling.LANCZOS
     )
 
-    # Create a uniform background
-    background = Image.new(
-        "RGB", (size, size), (0, 0, 0)
+    image = image.resize(
+        (new_width, size),
+        Image.Resampling.LANCZOS
     )
 
-    # Center the logo
-    x = (size - image.width) // 2
-    y = (size - image.height) // 2
-
-    background.paste(image, (x, y), image)
+    # Create background matching logo dimensions
+    background = Image.new("RGB", image.size, (0, 0, 0))
+    background.paste(image, (0, 0), image)
 
     return background
-
 
 def drawLogo(canvas, league, team, center_x, center_y, size=16):
     logo = loadLogo(league, team, size)
@@ -277,8 +280,6 @@ def drawLogo(canvas, league, team, center_x, center_y, size=16):
         y = center_y - logo.height // 2
 
         canvas.SetImage(logo, x, y)
-
-
 def drawCenteredText(canvas, font, center_x,
                      center_y, color, text):
 
