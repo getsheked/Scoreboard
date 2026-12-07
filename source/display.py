@@ -143,7 +143,7 @@ def drawUpcoming(canvas, fonts, game):
     # Header
 
 
-    logo_size = 32
+    logo_size = 20
 
     drawLogo(
         canvas, league, game["away_team"],
