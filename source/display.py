@@ -115,11 +115,11 @@ def drawGame(canvas, fonts, game):
     )
 
     # Away score
-    drawCenteredText(canvas,large,30,16,YELLOW,away_score)
-    drawCenteredText(canvas, large, 34, 16, YELLOW, home_score)
+    drawCenteredText(canvas,large,16,10,YELLOW,away_score)
+    drawCenteredText(canvas, large, 48, 10, YELLOW, home_score)
     # Away team name
     drawCenteredText(canvas, small, 16, 16, WHITE, away_score[:6])
-    drawCenteredText(canvas, small, 16, 16, WHITE, home_score[:6])
+    drawCenteredText(canvas, small, 48, 16, WHITE, home_score[:6])
     # Home team name
 
     # Vertical divider
