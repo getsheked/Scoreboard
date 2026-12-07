@@ -87,10 +87,14 @@ def drawGame(canvas, fonts, game):
 
     away_score = str(game["away_score"])
     home_score = str(game["home_score"])
-
     width = canvas.width
     middle = width // 2
 
+    away_center = width // 4
+    home_center = width * 3 // 4
+    width = canvas.width
+    middle = width // 2
+    logo_size = 20
     status = str(game["game_state"])
 
     if status == "Live":
@@ -102,16 +106,13 @@ def drawGame(canvas, fonts, game):
     # Game status
     drawCenteredText(canvas, xsmall, 9, 7, RED, status[:width // 5])
 
-    # Away team logo
     drawLogo(
         canvas, league, game["away_team"],
-        10, 9, 25
+        away_center - logo_size // 2, 0, logo_size
     )
-
-    # Home team logo
     drawLogo(
         canvas, league, game["home_team"],
-        50, 9, 25
+        away_center - logo_size // 2, 0, logo_size
     )
 
     # Away score
