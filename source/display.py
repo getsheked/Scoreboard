@@ -2,7 +2,7 @@ from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
 from rgbmatrix import RGBMatrix, RGBMatrixOptions, graphics
 
 from settings import displaySettings, pullDataSettings
@@ -229,6 +229,7 @@ LOGO_DIR = Path(__file__).resolve().parent.parent / "logos"
 
 @lru_cache(maxsize=256)
 def loadLogo(league, team, size=16):
+
     team = abbreviateTeam(team)
 
     path = LOGO_DIR / league.upper() / f"{team}.png"
@@ -239,13 +240,27 @@ def loadLogo(league, team, size=16):
     with Image.open(path) as source:
         image = source.convert("RGBA")
 
-    image.thumbnail(
+    # Remove transparent padding
+    bbox = image.getchannel("A").getbbox()
+
+    if bbox is None:
+        return None
+
+    image = image.crop(bbox)
+
+    # Resize to maximum available size
+    image = ImageOps.contain(
+        image,
         (size, size),
         Image.Resampling.LANCZOS
     )
 
-    background = Image.new("RGB", (size, size), (0, 0, 0))
+    # Create a uniform background
+    background = Image.new(
+        "RGB", (size, size), (0, 0, 0)
+    )
 
+    # Center the logo
     x = (size - image.width) // 2
     y = (size - image.height) // 2
 
