@@ -76,7 +76,6 @@ def drawClock(canvas, fonts):
         now.strftime("%b %d")
     )
 
-
 def drawGame(canvas, fonts, game):
     xsmall, small, large = fonts
 
@@ -94,7 +93,7 @@ def drawGame(canvas, fonts, game):
     away_color = WHITE
     home_color = WHITE
 
-    # Live game
+    # Live game status
     if status == "Live":
         status = (
             f"P{game['period']} "
@@ -102,7 +101,7 @@ def drawGame(canvas, fonts, game):
         )
         status_color = GREEN
 
-    # Highlight winning team
+    # Highlight winning score
     elif status.startswith("Final"):
         try:
             if int(away_score) > int(home_score):
@@ -118,45 +117,43 @@ def drawGame(canvas, fonts, game):
         status_color, status
     )
 
-    # Away logo
+    # Outside logos
     drawLogo(
         canvas, league, game["away_team"],
-        9, 16, 16
+        10, 17, 18
     )
 
-    # Home logo
     drawLogo(
         canvas, league, game["home_team"],
-        41, 16, 16
+        width - 10, 17, 18
     )
 
-    # Away score
+    # Inside scores
     drawCenteredText(
-        canvas, large, 24, 16,
+        canvas, large, middle - 8, 17,
         away_color, away_score
     )
 
-    # Home score
     drawCenteredText(
-        canvas, large, 56, 16,
+        canvas, large, middle + 8, 17,
         home_color, home_score
+    )
+
+    # Score separator
+    drawCenteredText(
+        canvas, xsmall, middle, 17,
+        GRAY, "-"
     )
 
     # Away and home labels
     drawCenteredText(
-        canvas, xsmall, 16, 29,
+        canvas, xsmall, 10, 29,
         GRAY, "AWAY"
     )
 
     drawCenteredText(
-        canvas, xsmall, 48, 29,
+        canvas, xsmall, width - 10, 29,
         GRAY, "HOME"
-    )
-
-    # Vertical divider
-    graphics.DrawLine(
-        canvas, middle, 8,
-        middle, 31, GRAY
     )
 
 def drawUpcoming(canvas, fonts, game):
