@@ -82,48 +82,82 @@ def drawGame(canvas, fonts, game):
 
     league = game["league"]
 
-    away_team = abbreviateTeam(game["away_team"])
-    home_team = abbreviateTeam(game["home_team"])
-
     away_score = str(game["away_score"])
     home_score = str(game["home_score"])
+
     width = canvas.width
     middle = width // 2
 
-    away_center = width // 4
-    home_center = width * 3 // 4
-    width = canvas.width
-    middle = width // 2
-    logo_size = 20
     status = str(game["game_state"])
 
+    status_color = YELLOW
+    away_color = WHITE
+    home_color = WHITE
+
+    # Live game
     if status == "Live":
         status = (
             f"P{game['period']} "
             f"{game['time_remaining']}"
         )
+        status_color = GREEN
+
+    # Highlight winning team
+    elif status.startswith("Final"):
+        try:
+            if int(away_score) > int(home_score):
+                away_color = GREEN
+            elif int(home_score) > int(away_score):
+                home_color = GREEN
+        except ValueError:
+            pass
 
     # Game status
-    logo_size = 15
+    drawCenteredText(
+        canvas, small, middle, 4,
+        status_color, status
+    )
 
+    # Away logo
     drawLogo(
         canvas, league, game["away_team"],
-        16, 16, logo_size
+        9, 16, 16
     )
 
+    # Home logo
     drawLogo(
         canvas, league, game["home_team"],
-        48, 16, logo_size
+        41, 16, 16
     )
 
-    drawCenteredText(canvas, xsmall, 9, 7, RED, status[:width // 5])
     # Away score
-    drawCenteredText(canvas,large,16,10,YELLOW,away_score)
-    drawCenteredText(canvas, large, 48, 10, YELLOW, home_score)
-    # Away team name
-    #drawCenteredText(canvas, small, 16, 16, WHITE, away_score[:6])
-    #drawCenteredText(canvas, small, 48, 16, WHITE, home_score[:6])
-    # Home team name
+    drawCenteredText(
+        canvas, large, 24, 16,
+        away_color, away_score
+    )
+
+    # Home score
+    drawCenteredText(
+        canvas, large, 56, 16,
+        home_color, home_score
+    )
+
+    # Away and home labels
+    drawCenteredText(
+        canvas, xsmall, 16, 29,
+        GRAY, "AWAY"
+    )
+
+    drawCenteredText(
+        canvas, xsmall, 48, 29,
+        GRAY, "HOME"
+    )
+
+    # Vertical divider
+    graphics.DrawLine(
+        canvas, middle, 8,
+        middle, 31, GRAY
+    )
 
 def drawUpcoming(canvas, fonts, game):
     xsmall, small, large = fonts
