@@ -100,7 +100,7 @@ def drawGame(canvas, fonts, game):
         )
 
     # Game status
-    drawCenteredText(canvas, small, 9, 7, RED, status[:width // 5])
+    drawCenteredText(canvas, xsmall, 9, 7, RED, status[:width // 5])
 
     # Away team logo
     drawLogo(
@@ -121,15 +121,6 @@ def drawGame(canvas, fonts, game):
     #drawCenteredText(canvas, small, 16, 16, WHITE, away_score[:6])
     #drawCenteredText(canvas, small, 48, 16, WHITE, home_score[:6])
     # Home team name
-
-    # Vertical divider
-    graphics.DrawLine(
-        canvas,
-        middle, 9,
-        middle, 31,
-        graphics.Color(60, 60, 60)
-    )
-
 
 def drawUpcoming(canvas, fonts, game):
     xsmall, small, large = fonts
