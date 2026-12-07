@@ -108,11 +108,11 @@ def drawGame(canvas, fonts, game):
 
     drawLogo(
         canvas, league, game["away_team"],
-        home_center - logo_size // 2, 0, logo_size
+        home_center - logo_size // 2, 16, logo_size
     )
     drawLogo(
         canvas, league, game["home_team"],
-        away_center - logo_size // 2, 0, logo_size
+        away_center - logo_size // 2, 16, logo_size
     )
 
     # Away score
