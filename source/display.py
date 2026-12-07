@@ -104,7 +104,7 @@ def drawGame(canvas, fonts, game):
         )
 
     # Game status
-    logo_size = 20
+    logo_size = 15
 
     drawLogo(
         canvas, league, game["away_team"],
