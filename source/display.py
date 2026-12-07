@@ -105,21 +105,21 @@ def drawGame(canvas, fonts, game):
     # Away team logo
     drawLogo(
         canvas, league, game["away_team"],
-        16, 9, 25
+        10, 9, 25
     )
 
     # Home team logo
     drawLogo(
         canvas, league, game["home_team"],
-        48, 9, 25
+        50, 9, 25
     )
 
     # Away score
     drawCenteredText(canvas,large,16,10,YELLOW,away_score)
     drawCenteredText(canvas, large, 48, 10, YELLOW, home_score)
     # Away team name
-    drawCenteredText(canvas, small, 16, 16, WHITE, away_score[:6])
-    drawCenteredText(canvas, small, 48, 16, WHITE, home_score[:6])
+    #drawCenteredText(canvas, small, 16, 16, WHITE, away_score[:6])
+    #drawCenteredText(canvas, small, 48, 16, WHITE, home_score[:6])
     # Home team name
 
     # Vertical divider
