@@ -100,18 +100,18 @@ def drawGame(canvas, fonts, game):
         )
 
     # Game status
-    drawCenteredText(canvas, small, 7, 7, RED, status[:width // 5])
+    drawCenteredText(canvas, small, 9, 7, RED, status[:width // 5])
 
     # Away team logo
     drawLogo(
         canvas, league, game["away_team"],
-        30, 9, 25
+        16, 9, 25
     )
 
     # Home team logo
     drawLogo(
         canvas, league, game["home_team"],
-        55, 9, 25
+        48, 9, 25
     )
 
     # Away score
