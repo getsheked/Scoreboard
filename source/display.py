@@ -90,11 +90,11 @@ def drawGame(canvas, fonts, game):
     width = canvas.width
     middle = width // 2
 
-    away_center = width *1 // 8
-    home_center = width * 7 // 8
+    away_center = width *2 // 8
+    home_center = width * 6 // 8
     width = canvas.width
     middle = width // 2
-    logo_size = 20
+    logo_size = 28
     status = str(game["game_state"])
 
     if status == "Live":
