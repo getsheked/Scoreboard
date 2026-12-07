@@ -90,8 +90,8 @@ def drawGame(canvas, fonts, game):
     width = canvas.width
     middle = width // 2
 
-    away_center = width *2 // 8
-    home_center = width * 6 // 8
+    away_center = width *1 // 4
+    home_center = width * 3 // 4
     width = canvas.width
     middle = width // 2
     logo_size = 20
