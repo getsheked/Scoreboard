@@ -223,12 +223,12 @@ def drawStandings(canvas, fonts, group):
     if league == "NCAA":
         drawLogo(
             canvas, "Conferences", name,
-            48, 16, 20
+            45, 16, 30
         )
     else:
         drawLogo(
             canvas, "NHL", "NHL",
-            48, 16, 20
+            45, 16, 30
         )
 
     # Draw conference or division name
