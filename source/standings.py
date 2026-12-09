@@ -1,19 +1,16 @@
-
-import threading
-import requests
-import pandas as pd
 import copy
+import threading
 
+import pandas as pd
+import requests
 from bs4 import BeautifulSoup
 
 from settings import pullDataSettings
 from teams import abbreviateTeam
 
-# API and website URLs
 NHL_URL = "https://api-web.nhle.com/v1/standings/now"
 NCAA_URL = "https://www.collegehockeynews.com/reports/standings.php"
 
-# Shared standings data
 standings_lock = threading.Lock()
 standings_data = {
     "NHL": [],
@@ -22,7 +19,6 @@ standings_data = {
 
 
 def fillnhlstandings():
-
     standings = []
 
     response = requests.get(NHL_URL, timeout=5)
@@ -30,7 +26,6 @@ def fillnhlstandings():
     data = response.json()
 
     for team in data.get("standings", []):
-
         standings.append({
             "league": "NHL",
             "team": team.get("teamAbbrev", {}).get("default", ""),
@@ -53,7 +48,6 @@ def fillnhlstandings():
 
 
 def fillcollegestandings():
-
     standings = []
 
     response = requests.get(NCAA_URL, timeout=5)
@@ -134,7 +128,6 @@ def fillcollegestandings():
 
 
 def groupStandings(df, league):
-
     groups = []
 
     if df.empty:
@@ -149,7 +142,6 @@ def groupStandings(df, league):
         rank_column = "conference_rank"
 
     for name, teams in df.groupby(group_column):
-
         teams = teams.sort_values(rank_column)
 
         groups.append({
@@ -162,10 +154,6 @@ def groupStandings(df, league):
 
 
 def updateStandings():
-
-    # Update each league independently so a failed
-    # request does not prevent the other from updating.
-
     for league, fetch in [
         ("NHL", fillnhlstandings),
         ("NCAA", fillcollegestandings)
@@ -190,7 +178,6 @@ def updateStandings():
 
 
 def getStandings(favorites_only=True):
-
     with standings_lock:
         groups = copy.deepcopy(
             standings_data["NCAA"] +
@@ -213,22 +200,19 @@ def getStandings(favorites_only=True):
 
         league = group["league"]
 
-        # Skip independent standings
         if group["name"] == "Independents":
             continue
 
         favorite = favorites.get(league, "")
 
-        # Skip leagues without a configured favorite
         if favorite.lower() in ["none", ""]:
             continue
 
         favorite = abbreviateTeam(favorite).upper()
 
-        # Check if the group contains a favorite team
         if any(
-            abbreviateTeam(team["team"]).upper() == favorite
-            for team in group["teams"]
+                abbreviateTeam(team["team"]).upper() == favorite
+                for team in group["teams"]
         ):
             filtered.append(group)
 
@@ -236,15 +220,12 @@ def getStandings(favorites_only=True):
 
 
 def standingsLoop(stop_event, interval=300):
-
     while not stop_event.is_set():
-
         updateStandings()
 
         stop_event.wait(interval)
 
 
-# Test standings without running the LED matrix
 if __name__ == "__main__":
 
     updateStandings()
@@ -256,7 +237,6 @@ if __name__ == "__main__":
         print("=" * 60)
 
         for team in group["teams"]:
-
             print(
                 team["team"],
                 team["wins"],

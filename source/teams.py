@@ -2,7 +2,6 @@ import re
 
 TEAM_ABBREVIATIONS = {
 
-    # Atlantic Hockey (9 teams)
     "Air Force": "AirForce",
     "Army": "Army",
     "Bentley": "Bentley",
@@ -13,7 +12,6 @@ TEAM_ABBREVIATIONS = {
     "Robert Morris": "RMU",
     "Sacred Heart": "SHU",
 
-    # Big Ten (7 teams)
     "Michigan": "Michigan",
     "Michigan State": "Mich St",
     "Minnesota": "Minn",
@@ -22,7 +20,6 @@ TEAM_ABBREVIATIONS = {
     "Penn State": "Penn St",
     "Wisconsin": "Wisc",
 
-    # CCHA (8 teams)
     "Augustana": "Augie",
     "Bemidji State": "Bemidji",
     "Bowling Green": "BGSU",
@@ -32,7 +29,6 @@ TEAM_ABBREVIATIONS = {
     "Minnesota State": "Minn St",
     "Northern Michigan": "NMU",
 
-    # ECAC (12 teams)
     "Brown": "Brown",
     "Clarkson": "Clarkson",
     "Colgate": "Colgate",
@@ -46,7 +42,6 @@ TEAM_ABBREVIATIONS = {
     "Union": "Union",
     "Yale": "Yale",
 
-    # Hockey East (11 teams)
     "Boston College": "BC",
     "Boston University": "BU",
     "Connecticut": "UConn",
@@ -59,7 +54,6 @@ TEAM_ABBREVIATIONS = {
     "Providence": "Prov",
     "Vermont": "Vermont",
 
-    # NCHC (10 teams)
     "Arizona State": "ASU",
     "Colorado College": "CC",
     "Denver": "Denver",
@@ -71,14 +65,12 @@ TEAM_ABBREVIATIONS = {
     "St. Thomas": "UST",
     "Western Michigan": "WMU",
 
-    # Independents (5 teams)
     "Alaska": "Alaska",
     "Alaska-Anchorage": "UAA",
     "Lindenwood": "Linden",
     "Long Island": "LIU",
     "Stonehill": "Stonehil",
 
-    # Alternate names used by College Hockey News
     "Michigan St.": "Mich St",
     "Ohio St.": "Ohio St",
     "Penn St.": "Penn St",

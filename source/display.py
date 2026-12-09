@@ -76,6 +76,7 @@ def drawClock(canvas, fonts):
         now.strftime("%b %d")
     )
 
+
 def drawGame(canvas, fonts, game):
     xsmall, small, large = fonts
 
@@ -156,6 +157,7 @@ def drawGame(canvas, fonts, game):
         GRAY, "HOME"
     )
 
+
 def drawUpcoming(canvas, fonts, game):
     xsmall, small, large = fonts
 
@@ -171,9 +173,9 @@ def drawUpcoming(canvas, fonts, game):
     home_center = width * 3 // 4
 
     date = str(game["game_date"])[5:10]
-    #graphics.DrawText(
+    # graphics.DrawText(
     #    canvas, font, x, y, color, text
-    #)
+    # )
     # Header
 
     logo_size = 20
@@ -194,6 +196,7 @@ def drawUpcoming(canvas, fonts, game):
     drawCenteredText(canvas, xsmall, 48, 30, WHITE, home_team[:6])
 
     drawCenteredText(canvas, xsmall, 47, 4, GREEN, str(game["game_state"])[:12])
+
 
 def drawStandings(canvas, fonts, group):
     xsmall, small, large = fonts
@@ -219,19 +222,17 @@ def drawStandings(canvas, fonts, group):
         "NCHC": "NCHC"
     }
 
-    # Draw conference or league logo
     if league == "NCAA":
         drawLogo(
             canvas, "Conferences", name,
-            40, 18, 25
+            40, 20, 25
         )
     else:
         drawLogo(
             canvas, "NHL", "NHL",
-            40, 18, 25
+            40, 20, 25
         )
 
-    # Draw conference or division name
     title = names.get(name, name.upper())
 
     drawCenteredText(
@@ -239,12 +240,10 @@ def drawStandings(canvas, fonts, group):
         YELLOW, title[:9]
     )
 
-    # Draw standings
     for i, team in enumerate(teams[:4]):
 
         y = 13 + (i * 6)
 
-        # Determine ranking
         if league == "NHL":
             rank = team.get("division_rank", i + 1)
         else:
@@ -253,22 +252,18 @@ def drawStandings(canvas, fonts, group):
         team_name = abbreviateTeam(team["team"])
         points = str(team.get("points", ""))
 
-        # Highlight first-place team
         color = GREEN if rank == 1 else WHITE
 
-        # Draw rank
         graphics.DrawText(
             canvas, xsmall, 0, y,
             GRAY, str(rank)
         )
 
-        # Draw team name
         graphics.DrawText(
             canvas, xsmall, 10, y,
             color, team_name[:8]
         )
 
-        # Right-align points
         points_width = sum(
             xsmall.CharacterWidth(ord(char))
             for char in points
@@ -280,7 +275,9 @@ def drawStandings(canvas, fonts, group):
             WHITE, points
         )
 
+
 LOGO_DIR = Path(__file__).resolve().parent.parent / "logos"
+
 
 @lru_cache(maxsize=256)
 def loadLogo(league, team, size=16):
@@ -295,8 +292,6 @@ def loadLogo(league, team, size=16):
 
     with Image.open(path) as source:
         image = source.convert("RGBA")
-
-    # Remove transparent padding
     bbox = image.getchannel("A").getbbox()
 
     if bbox is None:
@@ -304,7 +299,6 @@ def loadLogo(league, team, size=16):
 
     image = image.crop(bbox)
 
-    # Scale every logo to the same height
     scale = min(
         size / image.height,
         30 / image.width
@@ -323,11 +317,11 @@ def loadLogo(league, team, size=16):
         Image.Resampling.LANCZOS
     )
 
-    # Create background matching logo dimensions
     background = Image.new("RGB", image.size, (0, 0, 0))
     background.paste(image, (0, 0), image)
 
     return background
+
 
 def drawLogo(canvas, league, team, center_x, center_y, size=16):
     logo = loadLogo(league, team, size)
@@ -337,9 +331,10 @@ def drawLogo(canvas, league, team, center_x, center_y, size=16):
         y = center_y - logo.height // 2
 
         canvas.SetImage(logo, x, y)
+
+
 def drawCenteredText(canvas, font, center_x,
                      center_y, color, text):
-
     text = str(text)
 
     text_width = sum(
@@ -353,5 +348,3 @@ def drawCenteredText(canvas, font, center_x,
     graphics.DrawText(
         canvas, font, x, y, color, text
     )
-
-

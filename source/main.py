@@ -1,4 +1,3 @@
-
 import threading
 import time
 
@@ -10,7 +9,6 @@ from display import (
     drawUpcoming,
     drawStandings
 )
-
 from scores import dataLoop, getScores
 from settings import refreshSettings, standingsRotationSettings
 from standings import standingsLoop, getStandings
@@ -23,21 +21,18 @@ def main():
 
     stop_event = threading.Event()
 
-    # Load refresh settings
     scores_interval, display_interval, rotation_interval = (
         refreshSettings()
     )
 
     standings_rotation = standingsRotationSettings()
 
-    # Scores update thread
     data_thread = threading.Thread(
         target=dataLoop,
         args=(stop_event, scores_interval),
         daemon=True
     )
 
-    # Standings update every 5 minutes
     standings_thread = threading.Thread(
         target=standingsLoop,
         args=(stop_event, 300),
@@ -60,7 +55,6 @@ def main():
             upcoming = scores["upcoming"]
             previous = scores["previous"]
 
-            # Build list of available screens
             screens = [("clock", None)]
 
             for game in today:
@@ -72,13 +66,11 @@ def main():
             for game in previous:
                 screens.append(("game", game))
 
-            # Add standings screens
             for group in standings:
 
                 teams = group["teams"]
 
                 for i in range(0, len(teams), 4):
-
                     page = {
                         "league": group["league"],
                         "name": group["name"],
@@ -87,25 +79,20 @@ def main():
 
                     screens.append(("standings", page))
 
-            # Ensure screen index is valid
             screen_index %= len(screens)
 
             screen_type, data = screens[screen_index]
 
-            # Determine rotation duration
             if screen_type == "standings":
                 rotation_time = standings_rotation
             else:
                 rotation_time = rotation_interval
-
-            # Rotate screens
             now = time.monotonic()
 
             if now - last_rotation >= rotation_time:
-
                 screen_index = (
-                    screen_index + 1
-                ) % len(screens)
+                                       screen_index + 1
+                               ) % len(screens)
 
                 last_rotation = now
 

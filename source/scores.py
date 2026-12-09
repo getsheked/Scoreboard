@@ -127,12 +127,8 @@ def fillcollegestandings():
 
         if len(values) != expected:
             continue
-
-        # Skip header rows
         if not values[2].isdigit():
             continue
-
-        # Handle tied rankings
         if values[0].isdigit():
             rank = int(values[0])
 
@@ -170,7 +166,6 @@ def fillcollegestandings():
 
     df = pd.DataFrame(standings).drop_duplicates()
 
-    # Convert numerical columns from strings to numbers
     for column in df.columns:
         if column not in ["league", "conference", "team"]:
             df[column] = pd.to_numeric(
@@ -328,7 +323,6 @@ def convertCollegeTime(game_date, game_time):
     if timezone not in timezones:
         return game_time
 
-    # Assume PM if AM/PM is not provided
     meridiem = meridiem or "PM"
 
     game_datetime = datetime.strptime(
