@@ -222,10 +222,14 @@ def drawStandings(canvas, fonts, group):
 
     # Draw header
     title = f"{league} {name}"
+    # League logo
+    drawLogo(canvas, league, league, 5, 4, 8)
 
+    # Division or conference name
     graphics.DrawText(
-        canvas, small, 0, 7, yellow, title[:12]
+        canvas, small, 12, 7, yellow, name[:10]
     )
+
 
     # Draw up to 4 teams
     for i, team in enumerate(teams[:4]):
