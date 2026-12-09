@@ -235,7 +235,7 @@ def drawStandings(canvas, fonts, group):
     title = names.get(name, name.upper())
 
     drawCenteredText(
-        canvas, small, 35, 4,
+        canvas, xsmall, 20, 4,
         YELLOW, title[:9]
     )
 
