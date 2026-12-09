@@ -192,8 +192,8 @@ def drawUpcoming(canvas, fonts, game):
 
     drawCenteredText(canvas, xsmall, 5, 4, GREEN, f"NEXT {date}")
     # Team names
-    drawVerticalText(canvas, xsmall, 16, 30, WHITE, away_team[:6])
-    drawVerticalText(canvas, xsmall, 48, 30, WHITE, home_team[:6])
+    drawVerticalText(canvas, xsmall, 2, 30, WHITE, away_team[:6])
+    drawVerticalText(canvas, xsmall, 62, 30, WHITE, home_team[:6])
 
     drawCenteredText(canvas, xsmall, 47, 4, GREEN, str(game["game_state"])[:12])
 
