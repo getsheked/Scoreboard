@@ -332,7 +332,7 @@ def drawLogo(canvas, league, team, center_x, center_y, size=16):
 
         canvas.SetImage(logo, x, y)
 
-def drawVerticalText(canvas,font,center_x,center_y,color,text,spacing=6):
+def drawVerticalText(canvas,font,center_x,center_y,color,text,spacing =2):
     text=str(text)
     start_y = center_y - ((len(text)-1)*spacing)//2
 
