@@ -337,7 +337,7 @@ def drawVerticalText(canvas,font,center_x,center_y,color,text,spacing=6):
     start_y = center_y - ((len(text)-1)*spacing)//2
 
     for i, char in enumerate(text):
-        drawLogo(canvas, font,center_x,start_y + (i*spacing),color,char)
+        drawCenteredText(canvas, font,center_x,start_y + (i*spacing),color,char)
 def drawCenteredText(canvas, font, center_x,
                      center_y, color, text):
     text = str(text)
