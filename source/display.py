@@ -223,19 +223,19 @@ def drawStandings(canvas, fonts, group):
     if league == "NCAA":
         drawLogo(
             canvas, "Conferences", name,
-            45, 16, 30
+            40, 16, 30
         )
     else:
         drawLogo(
             canvas, "NHL", "NHL",
-            45, 16, 30
+            40, 16, 30
         )
 
     # Draw conference or division name
     title = names.get(name, name.upper())
 
     drawCenteredText(
-        canvas, small, 40, 4,
+        canvas, small, 35, 4,
         YELLOW, title[:9]
     )
 
