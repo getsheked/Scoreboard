@@ -225,12 +225,12 @@ def drawStandings(canvas, fonts, group):
     if league == "NCAA":
         drawLogo(
             canvas, "Conferences", name,
-            45, 20, 25
+            44, 19, 25
         )
     else:
         drawLogo(
             canvas, "NHL", "NHL",
-            45, 20, 25
+            44, 19, 25
         )
 
     title = names.get(name, name.upper())
