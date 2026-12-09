@@ -332,12 +332,13 @@ def drawLogo(canvas, league, team, center_x, center_y, size=16):
 
         canvas.SetImage(logo, x, y)
 
-def drawVerticalText(canvas,font,center_x,center_y,color,text,spacing =2):
+def drawVerticalText(canvas,font,center_x,center_y,color,text,spacing =0):
     text=str(text)
-    start_y = center_y - ((len(text)-1)*spacing)//2
+    margin=font.height + spacing
+    start_y = center_y - ((len(text)-1)*margin)//2
 
     for i, char in enumerate(text):
-        drawCenteredText(canvas, font,center_x,start_y + (i*spacing),color,char)
+        drawCenteredText(canvas, font,center_x,start_y + (i*margin),color,char)
 def drawCenteredText(canvas, font, center_x,
                      center_y, color, text):
     text = str(text)
