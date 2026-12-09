@@ -198,16 +198,13 @@ def drawUpcoming(canvas, fonts, game):
 def drawStandings(canvas, fonts, group):
     xsmall, small, large = fonts
 
-    white = graphics.Color(255, 255, 255)
-    yellow = graphics.Color(255, 200, 0)
-    green = graphics.Color(0, 255, 0)
-    gray = graphics.Color(120, 120, 120)
-
     league = group["league"]
     name = group["name"]
     teams = group["teams"]
 
-    # Shorten conference names
+    width = canvas.width
+
+    # Conference and division abbreviations
     names = {
         "Atlantic Hockey": "AHA",
         "Hockey East": "H EAST",
@@ -215,27 +212,39 @@ def drawStandings(canvas, fonts, group):
         "Metropolitan": "METRO",
         "Atlantic": "ATL",
         "Central": "CENTRAL",
-        "Pacific": "PACIFIC"
+        "Pacific": "PACIFIC",
+        "Big Ten": "BIG TEN",
+        "CCHA": "CCHA",
+        "ECAC": "ECAC",
+        "NCHC": "NCHC"
     }
 
-    name = names.get(name, name.upper())
+    # Draw conference or league logo
+    if league == "NCAA":
+        drawLogo(
+            canvas, "Conferences", name,
+            8, 4, 8
+        )
+    else:
+        drawLogo(
+            canvas, "NHL", "NHL",
+            8, 4, 8
+        )
 
-    # Draw header
-    title = f"{league} {name}"
-    # League logo
-    drawLogo(canvas, league, league, 5, 4, 8)
+    # Draw conference or division name
+    title = names.get(name, name.upper())
 
-    # Division or conference name
-    graphics.DrawText(
-        canvas, small, 12, 7, yellow, name[:10]
+    drawCenteredText(
+        canvas, small, 40, 4,
+        YELLOW, title[:9]
     )
 
-
-    # Draw up to 4 teams
+    # Draw standings
     for i, team in enumerate(teams[:4]):
 
-        y = 15 + (i * 6)
+        y = 13 + (i * 6)
 
+        # Determine ranking
         if league == "NHL":
             rank = team.get("division_rank", i + 1)
         else:
@@ -244,31 +253,42 @@ def drawStandings(canvas, fonts, group):
         team_name = abbreviateTeam(team["team"])
         points = str(team.get("points", ""))
 
-        color = green if rank == 1 else white
+        # Highlight first-place team
+        color = GREEN if rank == 1 else WHITE
 
+        # Draw rank
         graphics.DrawText(
-            canvas, xsmall, 0, y, gray, str(rank)
+            canvas, xsmall, 0, y,
+            GRAY, str(rank)
         )
 
+        # Draw team name
         graphics.DrawText(
-            canvas, xsmall, 10, y, color, team_name
+            canvas, xsmall, 10, y,
+            color, team_name[:8]
+        )
+
+        # Right-align points
+        points_width = sum(
+            xsmall.CharacterWidth(ord(char))
+            for char in points
         )
 
         graphics.DrawText(
             canvas, xsmall,
-            canvas.width - len(points) * 5,
-            y, white, points
+            width - points_width, y,
+            WHITE, points
         )
-
 
 LOGO_DIR = Path(__file__).resolve().parent.parent / "logos"
 
 @lru_cache(maxsize=256)
 def loadLogo(league, team, size=16):
-
-    team = abbreviateTeam(team)
-
-    path = LOGO_DIR / league.upper() / f"{team}.png"
+    if league.upper() == "CONFERENCES":
+        path = LOGO_DIR / "Conferences" / f"{team}.png"
+    else:
+        team = abbreviateTeam(team)
+        path = LOGO_DIR / league.upper() / f"{team}.png"
 
     if not path.exists():
         return None
